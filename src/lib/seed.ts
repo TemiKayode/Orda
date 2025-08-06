@@ -27,41 +27,52 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
+// Mock user data for seeding
+const mockUsers = [
+    {
+        uid: 'SAMPLESIGNEDINUSER', // Use a placeholder UID
+        name: 'Bade Thompson',
+        email: 'bade@example.com',
+        photoURL: 'https://placehold.co/100x100.png'
+    },
+];
+
+
 async function seedDatabase() {
   console.log('Starting to seed database...');
+  const batch = writeBatch(db);
 
   try {
     // Seed Vendors
     const vendors = getVendors();
-    const vendorsBatch = writeBatch(db);
     const vendorsCollection = collection(db, 'vendors');
-
     console.log(`Seeding ${vendors.length} vendors...`);
     vendors.forEach((vendor) => {
       const { id, ...vendorData } = vendor;
       const vendorRef = doc(vendorsCollection, id);
-      vendorsBatch.set(vendorRef, vendorData);
+      batch.set(vendorRef, vendorData);
     });
-
-    await vendorsBatch.commit();
-    console.log('Vendors seeded successfully.');
 
     // Seed Menu Items
     const menuItems = getMenuItems();
-    const menuItemsBatch = writeBatch(db);
     const menuItemsCollection = collection(db, 'menuItems');
-
     console.log(`Seeding ${menuItems.length} menu items...`);
     menuItems.forEach((item) => {
       const { id, ...itemData } = item; // Use original ID from mock
       const itemRef = doc(menuItemsCollection); // Let firestore generate a new ID
-      menuItemsBatch.set(itemRef, {...itemData, originalId: id});
+      batch.set(itemRef, {...itemData, originalId: id});
     });
 
-    await menuItemsBatch.commit();
-    console.log('Menu items seeded successfully.');
+    // Seed Users
+    const usersCollection = collection(db, 'users');
+    console.log(`Seeding ${mockUsers.length} users...`);
+    mockUsers.forEach((user) => {
+        const userRef = doc(usersCollection, user.uid);
+        batch.set(userRef, user);
+    });
 
-    console.log('Database seeding completed.');
+    await batch.commit();
+    console.log('Database seeding completed successfully.');
     process.exit(0);
   } catch (error) {
     console.error('Error seeding database:', error);

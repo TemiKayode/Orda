@@ -1,20 +1,20 @@
 
-
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { User, Mail, Shield, Award, HelpCircle, History, Settings, LogOut } from 'lucide-react';
+import { User, Shield, Award, HelpCircle, History, Settings, LogOut, Upload } from 'lucide-react';
 import { onAuthStateChanged, User as FirebaseUser, signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { auth, db } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { doc, onSnapshot, setDoc } from "firebase/firestore";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -25,40 +25,41 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+} from "@/components/ui/alert-dialog";
+import { supabase } from '@/lib/supabase';
 
 
 export default function ProfilePage() {
   const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [userData, setUserData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
-  const [name, setName] = useState('');
+  const [uploading, setUploading] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);
-        setName(currentUser.displayName || '');
+        const unsubscribeFirestore = onSnapshot(doc(db, "users", currentUser.uid), (doc) => {
+            if (doc.exists()) {
+                setUserData(doc.data());
+            } else {
+                console.log("No such user document!");
+            }
+            setLoading(false);
+        });
+        return () => unsubscribeFirestore();
       } else {
         router.push('/login');
+        setLoading(false);
       }
-      setLoading(false);
     });
-    return () => unsubscribe();
+    return () => unsubscribeAuth();
   }, [router]);
 
-  const handleProfileUpdate = () => {
-    // In a real app, you would update the user profile in Firebase Auth
-    // For example: updateProfile(auth.currentUser, { displayName: name });
-    toast({
-      title: "Profile Updated",
-      description: "Your information has been successfully saved.",
-    });
-  }
-  
   const handlePasswordChange = () => {
-    // In a real app, this would handle the password change logic.
      toast({
       title: "Password Changed",
       description: "Your password has been successfully updated.",
@@ -70,24 +71,88 @@ export default function ProfilePage() {
     router.push('/login');
   }
 
+  const handleAvatarClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file || !user) return;
+
+    setUploading(true);
+    const fileName = `${user.uid}-${Date.now()}.jpg`;
+    
+    try {
+      const { data, error } = await supabase
+        .storage
+        .from('user-uploads') 
+        .upload(fileName, file);
+
+      if (error) {
+        throw error;
+      }
+
+      const { data: { publicUrl } } = supabase
+        .storage
+        .from('user-uploads')
+        .getPublicUrl(fileName);
+
+      await setDoc(doc(db, 'users', user.uid), {
+        photoURL: publicUrl
+      }, { merge: true });
+
+      toast({
+        title: 'Avatar Updated',
+        description: 'Your new profile picture has been saved.',
+      });
+
+    } catch (error: any) {
+      console.error('Upload error:', error);
+       toast({
+        variant: "destructive",
+        title: "Upload Failed",
+        description: error.message || "Could not upload your image.",
+      });
+    } finally {
+        setUploading(false);
+    }
+  }
+
+
   if (loading) {
     return <div className="text-center">Loading user profile...</div>;
   }
 
   if (!user) {
-    // This part is mostly for safety, the useEffect should redirect.
     return <div>Please <Link href="/login" className="underline">sign in</Link> to view your profile.</div>;
   }
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
       <header className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
-        <Avatar className="h-24 w-24 border-4 border-primary/20">
-          <AvatarImage src={user.photoURL || 'https://placehold.co/100x100.png'} alt="User" data-ai-hint="user avatar" />
-          <AvatarFallback className="text-3xl">{name.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
-        </Avatar>
+        <div className="relative group">
+            <Avatar className="h-24 w-24 border-4 border-primary/20">
+                <AvatarImage src={userData?.photoURL || user.photoURL || 'https://placehold.co/100x100.png'} alt="User" data-ai-hint="user avatar" />
+                <AvatarFallback className="text-3xl">{userData?.name?.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
+            </Avatar>
+             <div 
+                className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                onClick={handleAvatarClick}
+             >
+                <Upload className="h-8 w-8 text-white" />
+                <Input 
+                    type="file" 
+                    ref={fileInputRef} 
+                    onChange={handleImageUpload}
+                    className="hidden"
+                    accept="image/*"
+                    disabled={uploading}
+                />
+            </div>
+             {uploading && <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-full"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div></div>}
+        </div>
         <div>
-          <h1 className="text-3xl font-bold text-center sm:text-left">Hi, {name || user.email}!</h1>
+          <h1 className="text-3xl font-bold text-center sm:text-left">Hi, {userData?.name || user.email}!</h1>
           <p className="text-muted-foreground text-center sm:text-left">Manage your profile, orders, and settings.</p>
         </div>
       </header>
@@ -102,8 +167,8 @@ export default function ProfilePage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={name} disabled />
-                <p className="text-xs text-muted-foreground">Full name cannot be changed.</p>
+                <Input id="name" value={userData?.name || ''} disabled />
+                 <p className="text-xs text-muted-foreground">Full name cannot be changed.</p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
