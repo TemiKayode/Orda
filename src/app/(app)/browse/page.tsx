@@ -6,17 +6,15 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
-import { Map, List, Star, Utensils, GlassWater, Pill } from 'lucide-react';
+import { Map, List, Star, Utensils, GlassWater, Pill, Calendar, Clock } from 'lucide-react';
 import Image from 'next/image';
+import { getVendors } from '@/services/vendorService';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Calendar as CalendarComponent } from '@/components/ui/calendar';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
-const vendors = [
-  { id: 1, name: 'Mama\'s Kitchen', type: 'restaurant', cuisine: 'Nigerian', price: '$$', deliveryTime: 30, rating: 4.5, image: 'https://placehold.co/600x400.png', featured: true, 'data-ai-hint': 'nigerian food' },
-  { id: 2, name: 'ShopEasy Supermarket', type: 'supermarket', cuisine: 'Groceries', price: '$$', deliveryTime: 45, rating: 4.2, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'supermarket aisle' },
-  { id: 3, name: 'HealthFirst Pharmacy', type: 'pharmacy', cuisine: 'Meds', price: '$$$', deliveryTime: 20, rating: 4.8, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'pharmacy counter' },
-  { id: 4, name: 'The Chop House', type: 'restaurant', cuisine: 'Grill', price: '$$$', deliveryTime: 50, rating: 4.6, image: 'https://placehold.co/600x400.png', featured: true, 'data-ai-hint': 'grilled meat' },
-  { id: 5, name: 'Daily Needs Grocers', type: 'supermarket', cuisine: 'Groceries', price: '$', deliveryTime: 35, rating: 4.0, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'fresh produce' },
-  { id: 6, name: 'Wellness Pharmacy', type: 'pharmacy', cuisine: 'Meds', price: '$$', deliveryTime: 25, rating: 4.7, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'vitamins supplements' },
-];
+const vendors = getVendors();
 
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
@@ -80,6 +78,8 @@ const FeaturedVendorCard = ({ vendor }: { vendor: any }) => (
 export default function BrowsePage() {
   const [viewMode, setViewMode] = useState('list');
   const [deliveryTime, setDeliveryTime] = useState([60]);
+  const [deliveryOption, setDeliveryOption] = useState('asap');
+  const [scheduledDate, setScheduledDate] = useState<Date | undefined>();
 
   const featuredVendors = vendors.filter(v => v.featured);
   
@@ -98,8 +98,9 @@ export default function BrowsePage() {
       </div>
       
       <Card>
-        <CardContent className="p-4 flex flex-col md:flex-row gap-4 items-center">
-            <Input placeholder="Search vendors..." className="flex-grow" />
+        <CardContent className="p-4 flex flex-wrap gap-4 items-center">
+            <Input placeholder="Search vendors or items..." className="flex-grow min-w-[200px]" />
+            <Input placeholder="Your location (e.g., Ogo-Oluwa)" className="flex-grow min-w-[200px]" />
             <Select>
                 <SelectTrigger className="w-full md:w-[180px]">
                     <SelectValue placeholder="Cuisine" />
@@ -122,8 +123,33 @@ export default function BrowsePage() {
                 </SelectContent>
             </Select>
             <div className="w-full md:w-[200px] space-y-2">
-                <label className="text-sm font-medium">Delivery Time: {deliveryTime[0]} min</label>
+                <label className="text-sm font-medium">Max Delivery Time: {deliveryTime[0]} min</label>
                 <Slider defaultValue={[60]} max={120} step={5} onValueChange={setDeliveryTime} />
+            </div>
+            <div className="flex items-center gap-4">
+              <RadioGroup value={deliveryOption} onValueChange={setDeliveryOption} className="flex">
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="asap" id="asap" />
+                    <Label htmlFor="asap" className="flex items-center gap-1"><Clock className="h-4 w-4"/>ASAP</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="schedule" id="schedule" />
+                    <Label htmlFor="schedule" className="flex items-center gap-1"><Calendar className="h-4 w-4"/>Schedule</Label>
+                  </div>
+              </RadioGroup>
+              {deliveryOption === 'schedule' && (
+                  <Popover>
+                      <PopoverTrigger asChild>
+                          <Button variant="outline" className="w-[240px] justify-start text-left font-normal">
+                              <Calendar className="mr-2 h-4 w-4" />
+                              {scheduledDate ? scheduledDate.toLocaleDateString() : 'Select a date'}
+                          </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                          <CalendarComponent mode="single" selected={scheduledDate} onSelect={setScheduledDate} />
+                      </PopoverContent>
+                  </Popover>
+              )}
             </div>
         </CardContent>
       </Card>
