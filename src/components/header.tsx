@@ -11,6 +11,8 @@ import {
   Languages,
   UserPlus,
   MessageSquare,
+  History,
+  Settings,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -85,12 +87,27 @@ export function Header() {
                 <DropdownMenuContent align="end">
                   <DropdownMenuLabel>{t('my_account')}</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild><Link href="/profile">{t('profile')}</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/track-order">{t('orders')}</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/settings">{t('settings')}</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/profile" className="flex items-center gap-2">
+                      <User className="h-4 w-4" />
+                      <span>{t('profile')}</span>
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                     <Link href="/track-order" className="flex items-center gap-2">
+                       <History className="h-4 w-4" />
+                       <span>{t('orders')}</span>
+                     </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                     <Link href="/settings" className="flex items-center gap-2">
+                       <Settings className="h-4 w-4" />
+                       <span>{t('settings')}</span>
+                     </Link>
+                  </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => auth.signOut()}>
-                    <LogOut className="mr-2 h-4 w-4" />
+                  <DropdownMenuItem onClick={() => auth.signOut()} className="flex items-center gap-2">
+                    <LogOut className="h-4 w-4" />
                     <span>{t('log_out')}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
