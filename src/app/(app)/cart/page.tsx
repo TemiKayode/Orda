@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Trash2, ShoppingCart, Info, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
 import { getVendors } from '@/services/vendorService';
+import { AiRecommendations } from '@/components/ai-recommendations';
 
 // Mock cart data. In a real app, this would come from a state management solution (e.g., Context, Redux, Zustand).
 const initialCartItems = [
@@ -70,86 +71,92 @@ export default function CartPage() {
   }
 
   return (
-    <div className="grid md:grid-cols-3 gap-8">
-      <div className="md:col-span-2">
-        <h1 className="text-3xl font-bold mb-6">Your Cart</h1>
-        <div className="space-y-6">
-            {Object.entries(itemsByVendor).map(([vendorName, items]) => (
-                <Card key={vendorName}>
-                    <CardHeader>
-                        <CardTitle>{vendorName}</CardTitle>
-                    </CardHeader>
-                    <CardContent className="divide-y">
-                        {items.map(item => (
-                            <div key={item.id} className="flex items-center justify-between py-4">
-                                <div className="flex items-center gap-4">
-                                    <Image src={item.image} alt={item.name} width={80} height={80} className="rounded-md object-cover" data-ai-hint={item['data-ai-hint']} />
-                                    <div>
-                                        <p className="font-semibold">{item.name}</p>
-                                        <p className="text-sm text-muted-foreground">{formatPrice(item.price)}</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="flex items-center gap-2 border rounded-md p-1">
-                                      <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
-                                        <Minus className="h-4 w-4" />
+    <div className="space-y-8">
+      <div className="grid md:grid-cols-3 gap-8">
+        <div className="md:col-span-2">
+          <h1 className="text-3xl font-bold mb-6">Your Cart</h1>
+          <div className="space-y-6">
+              {Object.entries(itemsByVendor).map(([vendorName, items]) => (
+                  <Card key={vendorName}>
+                      <CardHeader>
+                          <CardTitle>{vendorName}</CardTitle>
+                      </CardHeader>
+                      <CardContent className="divide-y">
+                          {items.map(item => (
+                              <div key={item.id} className="flex items-center justify-between py-4">
+                                  <div className="flex items-center gap-4">
+                                      <Image src={item.image} alt={item.name} width={80} height={80} className="rounded-md object-cover" data-ai-hint={item['data-ai-hint']} />
+                                      <div>
+                                          <p className="font-semibold">{item.name}</p>
+                                          <p className="text-sm text-muted-foreground">{formatPrice(item.price)}</p>
+                                      </div>
+                                  </div>
+                                  <div className="flex items-center gap-4">
+                                      <div className="flex items-center gap-2 border rounded-md p-1">
+                                        <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity - 1)}>
+                                          <Minus className="h-4 w-4" />
+                                        </Button>
+                                        <span className="font-semibold w-4 text-center">{item.quantity}</span>
+                                         <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
+                                          <Plus className="h-4 w-4" />
+                                        </Button>
+                                      </div>
+                                      <p className="font-semibold w-20 text-right">{formatPrice(item.price * item.quantity)}</p>
+                                      <Button variant="ghost" size="icon" onClick={() => removeItem(item.id)}>
+                                          <Trash2 className="h-5 w-5 text-destructive" />
                                       </Button>
-                                      <span className="font-semibold w-4 text-center">{item.quantity}</span>
-                                       <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => updateQuantity(item.id, item.quantity + 1)}>
-                                        <Plus className="h-4 w-4" />
-                                      </Button>
-                                    </div>
-                                    <p className="font-semibold w-20 text-right">{formatPrice(item.price * item.quantity)}</p>
-                                    <Button variant="ghost" size="icon" onClick={() => removeItem(item.id)}>
-                                        <Trash2 className="h-5 w-5 text-destructive" />
-                                    </Button>
-                                </div>
-                            </div>
-                        ))}
-                    </CardContent>
-                </Card>
-            ))}
+                                  </div>
+                              </div>
+                          ))}
+                      </CardContent>
+                  </Card>
+              ))}
+          </div>
+        </div>
+        <div className="md:col-span-1">
+          <Card className="sticky top-20">
+            <CardHeader>
+              <CardTitle>Order Summary</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="flex justify-between">
+                <span>Subtotal</span>
+                <span>{formatPrice(subtotal)}</span>
+              </div>
+              <div className="flex justify-between items-center text-green-600">
+                  <div className="flex items-center gap-1">
+                      <span>Multi-Vendor Discount (10%)</span>
+                      <Info className="h-4 w-4 cursor-pointer" title="Applied for ordering from multiple vendors."/>
+                  </div>
+                <span>-{formatPrice(multiVendorDiscount)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Delivery Fee</span>
+                <span>{formatPrice(deliveryFee)}</span>
+              </div>
+              <Separator />
+              <div className="flex justify-between font-bold text-lg">
+                <span>Total</span>
+                <span>{formatPrice(total)}</span>
+              </div>
+              <div className="space-y-2 pt-4">
+                  <Label htmlFor="promo">Promo Code</Label>
+                  <div className="flex gap-2">
+                      <Input id="promo" placeholder="Enter code" />
+                      <Button variant="outline">Apply</Button>
+                  </div>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Button className="w-full h-12 text-lg font-bold transition-transform transform hover:scale-105 active:scale-95">Checkout Now</Button>
+            </CardFooter>
+          </Card>
         </div>
       </div>
-      <div className="md:col-span-1">
-        <Card className="sticky top-20">
-          <CardHeader>
-            <CardTitle>Order Summary</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex justify-between">
-              <span>Subtotal</span>
-              <span>{formatPrice(subtotal)}</span>
-            </div>
-            <div className="flex justify-between items-center text-green-600">
-                <div className="flex items-center gap-1">
-                    <span>Multi-Vendor Discount (10%)</span>
-                    <Info className="h-4 w-4 cursor-pointer" title="Applied for ordering from multiple vendors."/>
-                </div>
-              <span>-{formatPrice(multiVendorDiscount)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Delivery Fee</span>
-              <span>{formatPrice(deliveryFee)}</span>
-            </div>
-            <Separator />
-            <div className="flex justify-between font-bold text-lg">
-              <span>Total</span>
-              <span>{formatPrice(total)}</span>
-            </div>
-            <div className="space-y-2 pt-4">
-                <Label htmlFor="promo">Promo Code</Label>
-                <div className="flex gap-2">
-                    <Input id="promo" placeholder="Enter code" />
-                    <Button variant="outline">Apply</Button>
-                </div>
-            </div>
-          </CardContent>
-          <CardFooter>
-            <Button className="w-full h-12 text-lg font-bold transition-transform transform hover:scale-105 active:scale-95">Checkout Now</Button>
-          </CardFooter>
-        </Card>
-      </div>
+
+       <Separator />
+
+      <AiRecommendations orderHistory={cartItems.map(item => ({name: item.name, quantity: item.quantity}))} />
     </div>
   );
 }
