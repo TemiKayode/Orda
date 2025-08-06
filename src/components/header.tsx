@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -53,8 +54,8 @@ export function Header() {
           <Button variant="ghost" size="icon" asChild>
             <Link href="/chat"><MessageSquare /></Link>
           </Button>
-          <Button variant="ghost" size="icon">
-            <ShoppingCart />
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/cart"><ShoppingCart /></Link>
           </Button>
 
           <DropdownMenu>
