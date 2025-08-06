@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { MapPin, ShoppingBag, Bike, ChefHat, Home, Bell, Flag, Restaurant } from 'lucide-react';
+import { MapPin, ShoppingBag, Bike, ChefHat, Home, Bell, Flag, UtensilsCrossed } from 'lucide-react';
 import Image from 'next/image';
 
 const orderStatuses = [
@@ -93,7 +93,7 @@ export default function TrackOrderPage() {
                 <div className="h-80 bg-muted rounded-md relative overflow-hidden">
                    <Image src="https://source.unsplash.com/800x600/?map,route" alt="Map" layout="fill" objectFit="cover" data-ai-hint="map route" />
                     <div className="absolute top-5 left-5 bg-background p-2 rounded-md shadow-lg flex items-center gap-2">
-                      <Restaurant className="h-5 w-5 text-primary" />
+                      <UtensilsCrossed className="h-5 w-5 text-primary" />
                       <span className="font-semibold">{mockOrder.vendorName}</span>
                     </div>
                      <div className="absolute bottom-5 right-5 bg-background p-2 rounded-md shadow-lg flex items-center gap-2">
@@ -154,5 +154,3 @@ export default function TrackOrderPage() {
     </div>
   );
 }
-
-    
