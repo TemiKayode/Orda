@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import {
@@ -14,6 +13,7 @@ import {
   Users2,
   Bike,
   Building,
+  ShieldAlert,
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -50,9 +50,11 @@ function AdminSidebar() {
 
     const menuItems = [
         { href: '/admin/dashboard', label: 'Dashboard', icon: Home },
+        { href: '/admin/analytics', label: 'Analytics', icon: LineChart },
         { href: '/admin/users', label: 'Users', icon: Users2 },
         { href: '/admin/vendors', label: 'Vendors', icon: Building },
         { href: '/admin/riders', label: 'Riders', icon: Bike },
+        { href: '/admin/reliability', label: 'Site Reliability', icon: ShieldAlert },
     ]
     return (
     <Sidebar>
@@ -66,7 +68,7 @@ function AdminSidebar() {
              <SidebarMenu>
                 {menuItems.map(item => (
                      <SidebarMenuItem key={item.href}>
-                         <SidebarMenuButton asChild isActive={pathname === item.href}>
+                         <SidebarMenuButton asChild isActive={pathname.startsWith(item.href)}>
                              <Link href={item.href}>
                                 <item.icon className="h-4 w-4" />
                                 <span>{item.label}</span>
