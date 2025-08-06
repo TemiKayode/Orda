@@ -1,0 +1,16 @@
+{
+  "node": {
+    "4090aa063b1165372d6690e04cf8f0a2cb531a9998": {
+      "workers": {
+        "app/(app)/cart/page": {
+          "moduleId": "[project]/.next-internal/server/app/(app)/cart/page/actions.js { ACTIONS_MODULE0 => \"[project]/src/ai/flows/recommendations.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false
+        }
+      },
+      "layer": {
+        "app/(app)/cart/page": "action-browser"
+      }
+    }
+  },
+  "edge": {}
+}
