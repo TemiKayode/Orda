@@ -19,8 +19,8 @@ const AppleIcon = () => <svg xmlns="http://www.w3.org/2000/svg" width="24" heigh
 const auth = getAuth(app);
 
 export default function LoginPage() {
-  const [email, setEmail] = useState('admin@gmail.com');
-  const [password, setPassword] = useState('password');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
