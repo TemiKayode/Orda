@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -66,7 +67,7 @@ export default function CartPage() {
             <h2 className="mt-6 text-2xl font-semibold">Your Cart is Empty</h2>
             <p className="mt-2 text-muted-foreground">Looks like you haven't added anything to your cart yet.</p>
             <Button asChild className="mt-6">
-                <a href="/browse">Start Shopping</a>
+                <Link href="/">Start Shopping</Link>
             </Button>
         </div>
     )
