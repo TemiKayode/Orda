@@ -30,7 +30,7 @@ export default function LoginPage() {
           <TabsContent value="email" className="space-y-4 pt-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="you@example.com" />
+              <Input id="email" type="email" placeholder="you@example.com" defaultValue="admin@gmail.com" />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
