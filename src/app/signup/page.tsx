@@ -55,11 +55,19 @@ export default function SignupPage() {
 
     } catch (error: any) {
       console.error("Supabase Auth Error:", error);
-      toast({
-        variant: "destructive",
-        title: "Sign Up Failed",
-        description: error.message || "An unknown error occurred.",
-      });
+      if (error.name === 'AuthWeakPasswordError') {
+         toast({
+          variant: "destructive",
+          title: "Sign Up Failed",
+          description: "Password is too weak. Please use a stronger password.",
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Sign Up Failed",
+          description: error.message || "An unknown error occurred.",
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -79,7 +87,7 @@ export default function SignupPage() {
        console.error("Supabase OAuth Error:", error);
       toast({
         variant: "destructive",
-        title: "Sign Up Failed",
+        title: "Sign In Failed",
         description: error.message || "An unknown error occurred.",
       });
     } finally {
@@ -149,6 +157,9 @@ export default function SignupPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required 
                 />
+                 <p className="text-xs text-muted-foreground">
+                    Password must be at least 6 characters long.
+                </p>
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
                  {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
