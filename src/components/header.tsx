@@ -1,9 +1,43 @@
-import Link from "next/link";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Search, ShoppingCart, User } from "lucide-react";
+'use client';
+
+import Link from 'next/link';
+import {
+  User,
+  LogOut,
+  LogIn,
+  ShoppingCart,
+  Search,
+  Languages,
+  UserPlus,
+} from 'lucide-react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { useState, useEffect } from 'react';
+import { getAuth, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
+import { app } from '@/lib/firebase';
+
+const auth = getAuth(app);
 
 export function Header() {
+  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setLoading(false);
+    });
+    return () => unsubscribe();
+  }, []);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
@@ -11,16 +45,63 @@ export function Header() {
           <span className="font-bold text-primary text-lg">Orda</span>
         </Link>
         <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input placeholder="Search for anything..." className="pl-10" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input placeholder="Search for anything..." className="pl-10" />
         </div>
         <nav className="flex items-center space-x-2 ml-6">
-            <Button variant="ghost" size="icon">
-                <ShoppingCart />
-            </Button>
-            <Button variant="ghost" size="icon">
-                <User />
-            </Button>
+          <Button variant="ghost" size="icon">
+            <ShoppingCart />
+          </Button>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Languages />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Language</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>English</DropdownMenuItem>
+              <DropdownMenuItem>Yoruba</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
+          {!loading &&
+            (user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <User />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem>Profile</DropdownMenuItem>
+                  <DropdownMenuItem>Orders</DropdownMenuItem>
+                  <DropdownMenuItem>Settings</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => auth.signOut()}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <div className="flex items-center gap-2">
+                <Button asChild variant="ghost">
+                  <Link href="/login">
+                    <LogIn /> Login
+                  </Link>
+                </Button>
+                <Button asChild>
+                  <Link href="/signup">
+                    <UserPlus /> Sign Up
+                  </Link>
+                </Button>
+              </div>
+            ))}
         </nav>
       </div>
     </header>
