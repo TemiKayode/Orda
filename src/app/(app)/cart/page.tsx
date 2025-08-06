@@ -2,18 +2,22 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Trash2, ShoppingCart, Info, Minus, Plus } from 'lucide-react';
+import { Trash2, ShoppingCart, Info, Minus, Plus, MailWarning } from 'lucide-react';
 import Image from 'next/image';
 import { getVendors } from '@/services/vendorService';
 import { AiRecommendations } from '@/components/ai-recommendations';
 import Link from 'next/link';
 import { getMenuItems } from '@/services/menuService';
+import { onAuthStateChanged, User, sendEmailVerification } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import { VerificationModal } from '@/components/verification-modal';
+import { useToast } from '@/hooks/use-toast';
 
 // Mock cart data. In a real app, this would come from a state management solution (e.g., Context, Redux, Zustand).
 const initialCartItems = [
@@ -31,6 +35,47 @@ const formatPrice = (price: number) => {
 
 export default function CartPage() {
   const [cartItems, setCartItems] = useState(initialCartItems);
+  const [user, setUser] = useState<User | null>(null);
+  const [isVerificationModalOpen, setVerificationModalOpen] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      if (currentUser) {
+        setIsVerified(currentUser.emailVerified);
+      }
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const handleCheckoutClick = (e: React.MouseEvent) => {
+    if (user && !user.emailVerified) {
+      e.preventDefault();
+      setVerificationModalOpen(true);
+    }
+  };
+
+  const handleSendVerification = async () => {
+    if (user) {
+      try {
+        await sendEmailVerification(user);
+        toast({
+          title: "Verification Email Sent",
+          description: "A verification link has been sent to your email address. Please check your inbox.",
+        });
+      } catch (error) {
+        console.error("Error sending verification email:", error);
+        toast({
+          variant: "destructive",
+          title: "Error",
+          description: "Could not send verification email. Please try again later.",
+        });
+      }
+    }
+  };
+
 
   const updateQuantity = (itemId: number, newQuantity: number) => {
     if (newQuantity < 1) {
@@ -75,6 +120,13 @@ export default function CartPage() {
   }
 
   return (
+    <>
+    <VerificationModal
+        isOpen={isVerificationModalOpen}
+        onClose={() => setVerificationModalOpen(false)}
+        onSendVerification={handleSendVerification}
+        email={user?.email || ''}
+      />
     <div className="space-y-8">
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-2">
@@ -152,8 +204,11 @@ export default function CartPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button asChild className="w-full h-12 text-lg font-bold transition-transform transform hover:scale-105 active:scale-95">
-                <Link href="/checkout">Checkout Now</Link>
+              <Button asChild className="w-full h-12 text-lg font-bold transition-transform transform hover:scale-105 active:scale-95" disabled={user && !isVerified}>
+                <Link href="/checkout" onClick={handleCheckoutClick}>
+                  {user && !isVerified && <MailWarning className="mr-2 h-5 w-5" />}
+                  {user && !isVerified ? 'Verify to Checkout' : 'Checkout Now'}
+                  </Link>
               </Button>
             </CardFooter>
           </Card>
@@ -164,5 +219,6 @@ export default function CartPage() {
 
       <AiRecommendations orderHistory={cartItems.map(item => ({name: item.name, quantity: item.quantity}))} />
     </div>
+    </>
   );
 }

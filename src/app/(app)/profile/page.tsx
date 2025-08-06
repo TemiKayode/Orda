@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -95,13 +96,14 @@ export default function ProfilePage() {
         <div className="md:col-span-2 space-y-8">
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><User /> Edit Profile</CardTitle>
-              <CardDescription>Update your personal information.</CardDescription>
+              <CardTitle className="flex items-center gap-2"><User /> Your Profile</CardTitle>
+              <CardDescription>This is your personal information.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full name" />
+                <Input id="name" value={name} disabled />
+                <p className="text-xs text-muted-foreground">Full name cannot be changed.</p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">Email Address</Label>
@@ -109,9 +111,6 @@ export default function ProfilePage() {
                  <p className="text-xs text-muted-foreground">Email cannot be changed.</p>
               </div>
             </CardContent>
-            <CardFooter>
-              <Button onClick={handleProfileUpdate}>Save Changes</Button>
-            </CardFooter>
           </Card>
 
           <Card>
