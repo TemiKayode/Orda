@@ -8,13 +8,9 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
-import { Map, List, Star, Utensils, GlassWater, Pill, Calendar, Clock, MapPin } from 'lucide-react';
+import { Map, List, Star, Utensils, GlassWater, Pill, Package, Clock, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import { getVendors } from '@/services/vendorService';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Calendar as CalendarComponent } from '@/components/ui/calendar';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 
 const allVendors = getVendors();
@@ -24,6 +20,7 @@ const VendorIcon = ({ type }: { type: string }) => {
     case 'restaurant': return <Utensils className="h-5 w-5 text-accent" />;
     case 'supermarket': return <GlassWater className="h-5 w-5 text-accent" />;
     case 'pharmacy': return <Pill className="h-5 w-5 text-accent" />;
+    case 'courier': return <Package className="h-5 w-5 text-accent" />;
     default: return <Utensils className="h-5 w-5 text-accent" />;
   }
 }
@@ -49,8 +46,8 @@ const VendorCard = ({ vendor }: { vendor: any }) => (
       </div>
     </CardContent>
     <CardFooter className="p-4 pt-0">
-      <Button asChild className="w-full">
-        <Link href={`/restaurant/${vendor.id}`}>View Menu</Link>
+       <Button asChild className="w-full">
+         {vendor.type === 'courier' ? <Link href="/send-package">Send a Package</Link> : <Link href={`/restaurant/${vendor.id}`}>View Menu</Link>}
       </Button>
     </CardFooter>
   </Card>
@@ -88,124 +85,95 @@ const FeaturedVendorCard = ({ vendor }: { vendor: any }) => (
 export default function HomePage() {
   const [viewMode, setViewMode] = useState('list');
   const [searchQuery, setSearchQuery] = useState('');
-  const [cuisine, setCuisine] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
   const [deliveryTime, setDeliveryTime] = useState([120]);
-  const [deliveryOption, setDeliveryOption] = useState('asap');
-  const [scheduledDate, setScheduledDate] = useState<Date | undefined>();
   const [locationQuery, setLocationQuery] = useState('');
 
   const filteredVendors = useMemo(() => {
     return allVendors.filter(vendor => {
       const matchesSearch = vendor.name.toLowerCase().includes(searchQuery.toLowerCase()) || vendor.cuisine.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesCuisine = cuisine === 'all' || vendor.cuisine === cuisine;
+      const matchesCategory = selectedCategory === 'all' || vendor.type === selectedCategory;
       const matchesPrice = priceRange === 'all' || vendor.price === priceRange;
       const matchesDeliveryTime = vendor.deliveryTime <= deliveryTime[0];
-
-      // Placeholder for location filtering
       const matchesLocation = locationQuery === '' || true; 
 
-      return matchesSearch && matchesCuisine && matchesPrice && matchesDeliveryTime && matchesLocation;
+      return matchesSearch && matchesCategory && matchesPrice && matchesDeliveryTime && matchesLocation;
     });
-  }, [searchQuery, cuisine, priceRange, deliveryTime, locationQuery]);
+  }, [searchQuery, selectedCategory, priceRange, deliveryTime, locationQuery]);
   
-  const featuredVendors = allVendors.filter(v => v.featured);
+  const featuredVendors = allVendors.filter(v => v.featured && (selectedCategory === 'all' || v.type === selectedCategory));
   
+  const categories = [
+    { name: 'All', value: 'all', icon: <Utensils className="h-6 w-6" /> },
+    { name: 'Restaurants', value: 'restaurant', icon: <Utensils className="h-6 w-6" /> },
+    { name: 'Supermarkets', value: 'supermarket', icon: <GlassWater className="h-6 w-6" /> },
+    { name: 'Pharmacies', value: 'pharmacy', icon: <Pill className="h-6 w-6" /> },
+    { name: 'Send Package', value: 'courier', icon: <Package className="h-6 w-6" /> },
+  ]
+
   return (
     <div className="space-y-8">
-      <div className="flex justify-between items-center">
-        <h1 className="text-3xl font-bold">Explore Vendors in Osogbo</h1>
-        <div className="flex items-center gap-2">
-          <Button variant={viewMode === 'list' ? 'default' : 'outline'} onClick={() => setViewMode('list')}>
-            <List className="mr-2 h-4 w-4" /> List View
-          </Button>
-          <Button variant={viewMode === 'map' ? 'default' : 'outline'} onClick={() => setViewMode('map')}>
-            <Map className="mr-2 h-4 w-4" /> Map View
-          </Button>
+      <div className="text-center p-8 bg-primary/10 rounded-lg">
+        <h1 className="text-4xl font-bold">Anything you need, delivered.</h1>
+        <p className="text-muted-foreground mt-2">Your favorite stores in Osogbo, right at your fingertips.</p>
+         <div className="relative max-w-xl mx-auto mt-6">
+            <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input 
+              placeholder="Enter your delivery address" 
+              className="pl-12 h-12 rounded-full shadow-md"
+              value={locationQuery}
+              onChange={(e) => setLocationQuery(e.target.value)}
+            />
         </div>
       </div>
-      
+     
       <Card>
-        <CardContent className="p-4 flex flex-wrap gap-4 items-center">
-            <div className="relative flex-grow min-w-[200px]">
-                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input 
-                  placeholder="Enter your delivery address" 
-                  className="pl-10"
-                  value={locationQuery}
-                  onChange={(e) => setLocationQuery(e.target.value)}
-                />
-            </div>
-            <Input 
-              placeholder="Search vendors or items..." 
-              className="flex-grow min-w-[200px]"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            <Select value={cuisine} onValueChange={setCuisine}>
-                <SelectTrigger className="w-full md:w-[180px]">
-                    <SelectValue placeholder="Cuisine" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="all">All Cuisines</SelectItem>
-                    <SelectItem value="Nigerian">Nigerian</SelectItem>
-                    <SelectItem value="Grill">Grill</SelectItem>
-                    <SelectItem value="Groceries">Groceries</SelectItem>
-                    <SelectItem value="Meds">Meds</SelectItem>
-                </SelectContent>
-            </Select>
-            <Select value={priceRange} onValueChange={setPriceRange}>
-                <SelectTrigger className="w-full md:w-[180px]">
-                    <SelectValue placeholder="Price Range" />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectItem value="all">All Prices</SelectItem>
-                    <SelectItem value="$">$</SelectItem>
-                    <SelectItem value="$$">$$</SelectItem>
-                    <SelectItem value="$$$">$$$</SelectItem>
-                </SelectContent>
-            </Select>
-            <div className="w-full md:w-[200px] space-y-2">
-                <label className="text-sm font-medium">Max Delivery Time: {deliveryTime[0]} min</label>
-                <Slider defaultValue={[120]} max={120} step={5} onValueChange={setDeliveryTime} value={deliveryTime} />
-            </div>
-            <div className="flex items-center gap-4">
-              <RadioGroup value={deliveryOption} onValueChange={setDeliveryOption} className="flex">
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="asap" id="asap" />
-                    <Label htmlFor="asap" className="flex items-center gap-1"><Clock className="h-4 w-4"/>ASAP</Label>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="schedule" id="schedule" />
-                    <Label htmlFor="schedule" className="flex items-center gap-1"><Calendar className="h-4 w-4"/>Schedule</Label>
-                  </div>
-              </RadioGroup>
-              {deliveryOption === 'schedule' && (
-                  <Popover>
-                      <PopoverTrigger asChild>
-                          <Button variant="outline" className="w-[240px] justify-start text-left font-normal">
-                              <Calendar className="mr-2 h-4 w-4" />
-                              {scheduledDate ? scheduledDate.toLocaleDateString() : 'Select a date'}
-                          </Button>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0" align="start">
-                          <CalendarComponent mode="single" selected={scheduledDate} onSelect={setScheduledDate} />
-                      </PopoverContent>
-                  </Popover>
-              )}
-            </div>
+        <CardContent className="p-4 flex flex-wrap gap-4 items-center justify-center">
+            {categories.map(category => (
+                <Button 
+                  key={category.value}
+                  variant={selectedCategory === category.value ? 'default' : 'outline'}
+                  className="flex-col h-24 w-24 sm:h-28 sm:w-28"
+                  onClick={() => setSelectedCategory(category.value)}
+                >
+                    {category.icon}
+                    <span className="mt-2 text-sm font-medium">{category.name}</span>
+                </Button>
+            ))}
         </CardContent>
       </Card>
       
-      <div>
-        <h2 className="text-2xl font-bold mb-4">Featured Vendors</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {featuredVendors.map(vendor => <FeaturedVendorCard key={vendor.id} vendor={vendor} />)}
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold">
+          {selectedCategory === 'all' ? 'Featured Vendors' : `Featured in ${categories.find(c => c.value === selectedCategory)?.name}`}
+        </h2>
+        <div className="flex items-center gap-2">
+          <Input 
+            placeholder="Search vendors..." 
+            className="hidden md:block"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          <Button variant={viewMode === 'list' ? 'secondary' : 'ghost'} size="icon" onClick={() => setViewMode('list')}>
+            <List className="h-5 w-5" />
+          </Button>
+          <Button variant={viewMode === 'map' ? 'secondary' : 'ghost'} size="icon" onClick={() => setViewMode('map')}>
+            <Map className="h-5 w-5" />
+          </Button>
         </div>
       </div>
 
+      {featuredVendors.length > 0 && selectedCategory !== 'courier' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {featuredVendors.map(vendor => <FeaturedVendorCard key={vendor.id} vendor={vendor} />)}
+        </div>
+      )}
+
       <div>
-        <h2 className="text-2xl font-bold mb-4">All Vendors</h2>
+        <h2 className="text-2xl font-bold mb-4">
+          {selectedCategory === 'all' ? 'All Vendors' : `All ${categories.find(c => c.value === selectedCategory)?.name}`}
+        </h2>
         {viewMode === 'list' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredVendors.length > 0 ? (
@@ -213,7 +181,7 @@ export default function HomePage() {
                 <VendorCard key={vendor.id} vendor={vendor} />
               ))
             ) : (
-              <p className="text-muted-foreground col-span-full">No vendors match your current filters.</p>
+              <p className="text-muted-foreground col-span-full text-center py-10">No vendors match your current filters.</p>
             )}
           </div>
         ) : (

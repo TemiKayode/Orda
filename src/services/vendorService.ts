@@ -18,6 +18,7 @@ const vendors = [
   { id: 'elysium-restaurant', name: 'Elysium Restaurant', type: 'restaurant', cuisine: 'Fine Dining', price: '$$$', deliveryTime: 60, rating: 4.9, image: 'https://source.unsplash.com/600x400/?elegant,dining', featured: false, 'data-ai-hint': 'elegant dining', location: { lat: 7.7880, lng: 4.5550 }, deliveryZones: [{ type: 'radius', center: { lat: 7.7880, lng: 4.5550 }, radiusKm: 8 }] },
   { id: 'crispy-treat-cafe', name: 'Crispy Treat Cafe', type: 'restaurant', cuisine: 'Cafe', price: '$', deliveryTime: 20, rating: 4.2, image: 'https://source.unsplash.com/600x400/?cafe,snacks', featured: false, 'data-ai-hint': 'cafe snacks', location: { lat: 7.7720, lng: 4.5480 }, deliveryZones: [{ type: 'radius', center: { lat: 7.7720, lng: 4.5480 }, radiusKm: 5 }] },
   { id: 'chicken-republic', name: 'Chicken Republic', type: 'restaurant', cuisine: 'Fast Food', price: '$', deliveryTime: 25, rating: 4.0, image: 'https://source.unsplash.com/600x400/?fried,chicken', featured: true, 'data-ai-hint': 'fried chicken', location: { lat: 7.7780, lng: 4.5630 }, deliveryZones: [{ type: 'radius', center: { lat: 7.7780, lng: 4.5630 }, radiusKm: 9 }] },
+  { id: 'quick-parcel', name: 'Quick Parcel', type: 'courier', cuisine: 'Delivery', price: '$$', deliveryTime: 15, rating: 4.9, image: 'https://source.unsplash.com/600x400/?delivery,box', 'data-ai-hint': 'delivery box', location: { lat: 7.7700, lng: 4.5600 }, deliveryZones: [{ type: 'radius', center: { lat: 7.7700, lng: 4.5600 }, radiusKm: 15 }] }
 ];
 
 export function getVendors() {
