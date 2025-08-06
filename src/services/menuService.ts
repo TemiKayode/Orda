@@ -8,7 +8,7 @@ const menuItems = [
     "description": "A flavorful rice dish cooked with tomatoes, onions, and spices.",
     "price": 1500,
     "category": "Main Course",
-    "image": "https://source.unsplash.com/600x400/?jollof-rice",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "jollof rice",
     "variants": [
       {
@@ -37,7 +37,7 @@ const menuItems = [
     "description": "A rich soup made with melon seeds, vegetables, and meat.",
     "price": 2000,
     "category": "Soup",
-    "image": "https://source.unsplash.com/600x400/?egusi-soup",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "egusi soup"
   },
   {
@@ -47,7 +47,7 @@ const menuItems = [
     "description": "Spicy grilled meat skewers.",
     "price": 2500,
     "category": "Appetizer",
-    "image": "https://source.unsplash.com/600x400/?suya,skewers",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "suya skewers",
      "variants": [
       {
@@ -68,7 +68,7 @@ const menuItems = [
     "description": "Effective relief for headaches and body pain.",
     "price": 500,
     "category": "Medication",
-    "image": "https://source.unsplash.com/600x400/?medicine-pills",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "medicine pills"
   },
   {
@@ -78,7 +78,7 @@ const menuItems = [
     "description": "Boosts immune system.",
     "price": 1200,
     "category": "Vitamins",
-    "image": "https://source.unsplash.com/600x400/?vitamins",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "vitamins"
   },
     {
@@ -88,7 +88,7 @@ const menuItems = [
     "description": "Locally sourced, ripe tomatoes.",
     "price": 800,
     "category": "Produce",
-    "image": "https://source.unsplash.com/600x400/?fresh-tomatoes",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "fresh tomatoes"
   },
   {
@@ -98,7 +98,7 @@ const menuItems = [
     "description": "A carton of instant noodles.",
     "price": 4500,
     "category": "Pantry",
-    "image": "https://source.unsplash.com/600x400/?instant-noodles",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "instant noodles"
   },
   {
@@ -108,7 +108,7 @@ const menuItems = [
     "description": "Slow-cooked ribs with a smoky BBQ sauce.",
     "price": 4500,
     "category": "Grill",
-    "image": "https://source.unsplash.com/600x400/?bbq-ribs",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "bbq ribs"
   },
     {
@@ -118,7 +118,7 @@ const menuItems = [
     "description": "Perfectly grilled steak.",
     "price": 5500,
     "category": "Grill",
-    "image": "https://source.unsplash.com/600x400/?steak",
+    "image": "https://placehold.co/600x400.png",
     "data-ai-hint": "steak"
   }
 ]

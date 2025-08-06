@@ -140,7 +140,7 @@ export default function RiderOrderDetailsPage({ params }: { params: { id: string
                 </CardHeader>
                 <CardContent>
                     <div className="h-80 bg-muted rounded-md relative overflow-hidden">
-                       <Image src="https://source.unsplash.com/800x600/?map,route" alt="Map" layout="fill" objectFit="cover" data-ai-hint="map route" />
+                       <Image src="https://placehold.co/800x600.png" alt="Map" layout="fill" objectFit="cover" data-ai-hint="map route" />
                         <div className="absolute top-5 left-5 bg-background p-2 rounded-md shadow-lg flex items-center gap-2">
                             <MapPin className="h-5 w-5 text-primary" />
                             <span className="font-semibold">Pickup</span>

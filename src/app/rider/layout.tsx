@@ -24,7 +24,7 @@ function RiderHeader() {
                     </div>
                     <Link href="/rider/profile">
                         <Avatar className="h-9 w-9">
-                             <AvatarImage src="https://source.unsplash.com/100x100/?delivery-rider" alt="Rider" data-ai-hint="delivery rider" />
+                             <AvatarImage src="https://placehold.co/100x100.png" alt="Rider" data-ai-hint="delivery rider" />
                             <AvatarFallback>R</AvatarFallback>
                         </Avatar>
                     </Link>

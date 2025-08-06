@@ -26,10 +26,10 @@ import { onAuthStateChanged, User } from 'firebase/auth';
 // In a real app, this would come from a 'users' collection
 const users: {[key: string]: {name: string, avatar: string, dataAiHint: string}} = {
   'customer1': { name: 'You', avatar: '', dataAiHint: '' },
-  'riderTunde': { name: 'Tunde (Rider)', avatar: 'https://source.unsplash.com/100x100/?delivery-rider', dataAiHint: 'delivery rider' },
-  'vendorMamaKitchen': { name: 'Mama\'s Kitchen', avatar: 'https://source.unsplash.com/100x100/?restaurant-logo', dataAiHint: 'restaurant logo' },
-  'vendorHealthFirst': { name: 'HealthFirst Pharmacy', avatar: 'https://source.unsplash.com/100x100/?pharmacy-logo', dataAiHint: 'pharmacy logo'},
-  'vendorChopHouse': { name: 'The Chop House', avatar: 'https://source.unsplash.com/100x100/?restaurant-logo', dataAiHint: 'restaurant logo' }
+  'riderTunde': { name: 'Tunde (Rider)', avatar: 'https://placehold.co/100x100.png', dataAiHint: 'delivery rider' },
+  'vendorMamaKitchen': { name: 'Mama\'s Kitchen', avatar: 'https://placehold.co/100x100.png', dataAiHint: 'restaurant logo' },
+  'vendorHealthFirst': { name: 'HealthFirst Pharmacy', avatar: 'https://placehold.co/100x100.png', dataAiHint: 'pharmacy logo'},
+  'vendorChopHouse': { name: 'The Chop House', avatar: 'https://placehold.co/100x100.png', dataAiHint: 'restaurant logo' }
 };
 
 
@@ -67,7 +67,7 @@ export default function ChatPage() {
       const convos = await Promise.all(querySnapshot.docs.map(async (doc) => {
         const data = doc.data();
         const otherParticipantId = data.participants.find((p: string) => p !== 'customer1');
-        const otherParticipant = users[otherParticipantId] || { name: 'Unknown', avatar: 'https://source.unsplash.com/100x100/?user-icon', dataAiHint: 'user icon' };
+        const otherParticipant = users[otherParticipantId] || { name: 'Unknown', avatar: 'https://placehold.co/100x100.png', dataAiHint: 'user icon' };
         
         return {
           id: doc.id,

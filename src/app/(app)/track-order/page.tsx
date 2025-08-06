@@ -20,8 +20,8 @@ const orderStatuses = [
 const mockOrder = {
   id: '#ORD12345',
   items: [
-    { id: 1, name: 'Jollof Rice', quantity: 2, price: 1500, image: 'https://source.unsplash.com/100x100/?jollof-rice', 'data-ai-hint': 'jollof rice' },
-    { id: 2, name: 'Suya', quantity: 1, price: 2500, image: 'https://source.unsplash.com/100x100/?suya-skewers', 'data-ai-hint': 'suya skewers' },
+    { id: 1, name: 'Jollof Rice', quantity: 2, price: 1500, image: 'https://placehold.co/100x100.png', 'data-ai-hint': 'jollof rice' },
+    { id: 2, name: 'Suya', quantity: 1, price: 2500, image: 'https://placehold.co/100x100.png', 'data-ai-hint': 'suya skewers' },
   ],
   vendorName: 'Mama\'s Kitchen',
   total: 5500, // Including delivery
@@ -91,7 +91,7 @@ export default function TrackOrderPage() {
             </CardHeader>
             <CardContent>
                 <div className="h-80 bg-muted rounded-md relative overflow-hidden">
-                   <Image src="https://source.unsplash.com/800x600/?map,route" alt="Map" layout="fill" objectFit="cover" data-ai-hint="map route" />
+                   <Image src="https://placehold.co/800x600.png" alt="Map" layout="fill" objectFit="cover" data-ai-hint="map route" />
                     <div className="absolute top-5 left-5 bg-background p-2 rounded-md shadow-lg flex items-center gap-2">
                       <UtensilsCrossed className="h-5 w-5 text-primary" />
                       <span className="font-semibold">{mockOrder.vendorName}</span>

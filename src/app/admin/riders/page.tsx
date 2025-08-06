@@ -20,7 +20,7 @@ const mockRiders = [
         rating: 4.8,
         status: 'Online',
         vehicle: 'Honda CB150R',
-        avatar: 'https://source.unsplash.com/100x100/?delivery-rider',
+        avatar: 'https://placehold.co/100x100.png',
         'data-ai-hint': 'delivery rider'
     },
     {
@@ -30,7 +30,7 @@ const mockRiders = [
         rating: 4.5,
         status: 'Offline',
         vehicle: 'Bajaj Boxer 150',
-        avatar: 'https://source.unsplash.com/100x100/?woman,delivery-rider',
+        avatar: 'https://placehold.co/100x100.png',
         'data-ai-hint': 'woman delivery rider'
     },
     {
@@ -40,7 +40,7 @@ const mockRiders = [
         rating: 4.9,
         status: 'Delivering',
         vehicle: 'Suzuki Gixxer',
-        avatar: 'https://source.unsplash.com/100x100/?male,portrait',
+        avatar: 'https://placehold.co/100x100.png',
         'data-ai-hint': 'male portrait'
     }
 ]

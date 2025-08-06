@@ -17,7 +17,7 @@ const riderData = {
     phone: "0801 234 5678",
     vehicle: "Honda CB150R",
     plateNumber: "LND 456 AB",
-    avatar: "https://source.unsplash.com/100x100/?delivery-rider",
+    avatar: "https://placehold.co/100x100.png",
     dataAiHint: "delivery rider"
 }
 

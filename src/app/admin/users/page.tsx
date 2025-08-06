@@ -20,7 +20,7 @@ const mockUsers = [
         totalOrders: 25,
         status: 'Active',
         joined: '2023-01-15',
-        avatar: 'https://source.unsplash.com/100x100/?user-avatar',
+        avatar: 'https://placehold.co/100x100.png',
         'data-ai-hint': 'user avatar'
     },
     {
@@ -30,7 +30,7 @@ const mockUsers = [
         totalOrders: 10,
         status: 'Active',
         joined: '2023-02-20',
-        avatar: 'https://source.unsplash.com/100x100/?woman-portrait',
+        avatar: 'https://placehold.co/100x100.png',
         'data-ai-hint': 'woman portrait'
     },
     {
@@ -40,7 +40,7 @@ const mockUsers = [
         totalOrders: 5,
         status: 'Suspended',
         joined: '2023-03-10',
-        avatar: 'https://source.unsplash.com/100x100/?man-portrait',
+        avatar: 'https://placehold.co/100x100.png',
         'data-ai-hint': 'man portrait'
     }
 ]
