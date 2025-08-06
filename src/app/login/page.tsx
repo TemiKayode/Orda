@@ -35,16 +35,23 @@ export default function LoginPage() {
 
       if (error) throw error;
       
-      // onAuthStateChange in header will handle redirect
       router.push('/home');
 
     } catch (error: any) {
       console.error("Supabase Auth Error:", error);
-      toast({
-        variant: "destructive",
-        title: "Sign In Failed",
-        description: error.message || "An unknown error occurred.",
-      });
+      if (error.message === 'Invalid login credentials') {
+         toast({
+          variant: "destructive",
+          title: "Sign In Failed",
+          description: "Invalid email or password. Please try again.",
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "Sign In Failed",
+          description: error.message || "An unknown error occurred.",
+        });
+      }
     } finally {
       setLoading(false);
     }
