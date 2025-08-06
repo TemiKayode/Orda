@@ -9,7 +9,26 @@ const menuItems = [
     "price": 1500,
     "category": "Main Course",
     "image": "https://placehold.co/600x400.png",
-    "data-ai-hint": "jollof rice"
+    "data-ai-hint": "jollof rice",
+    "variants": [
+      {
+        "name": "Size",
+        "type": "single", // "single" or "multiple"
+        "options": [
+          { "name": "Regular", "priceModifier": 0 },
+          { "name": "Large", "priceModifier": 500 }
+        ]
+      },
+      {
+        "name": "Add-ons",
+        "type": "multiple",
+        "options": [
+          { "name": "Extra Chicken", "priceModifier": 700 },
+          { "name": "Fried Plantain", "priceModifier": 400 },
+          { "name": "Coleslaw", "priceModifier": 300 }
+        ]
+      }
+    ]
   },
   {
     "id": 2,
@@ -29,7 +48,18 @@ const menuItems = [
     "price": 2500,
     "category": "Appetizer",
     "image": "https://placehold.co/600x400.png",
-    "data-ai-hint": "suya skewers"
+    "data-ai-hint": "suya skewers",
+     "variants": [
+      {
+        "name": "Spice Level",
+        "type": "single",
+        "options": [
+          { "name": "Mild", "priceModifier": 0 },
+          { "name": "Spicy", "priceModifier": 0 },
+          { "name": "Extra Spicy", "priceModifier": 100 }
+        ]
+      }
+    ]
   },
   {
     "id": 4,
