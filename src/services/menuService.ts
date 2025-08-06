@@ -22,7 +22,7 @@ export async function getMenuItems() {
   }
 }
 
-export async function getMenuItemsByVendor(vendorId: string | number) {
+export async function getMenuItemsByVendor(vendorId: string) {
   try {
     const { data, error } = await supabase
       .from('menu_items')
