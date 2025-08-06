@@ -10,6 +10,7 @@ import { Trash2, ShoppingCart, Info, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
 import { getVendors } from '@/services/vendorService';
 import { AiRecommendations } from '@/components/ai-recommendations';
+import Link from 'next/link';
 
 // Mock cart data. In a real app, this would come from a state management solution (e.g., Context, Redux, Zustand).
 const initialCartItems = [
@@ -148,7 +149,9 @@ export default function CartPage() {
               </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full h-12 text-lg font-bold transition-transform transform hover:scale-105 active:scale-95">Checkout Now</Button>
+              <Button asChild className="w-full h-12 text-lg font-bold transition-transform transform hover:scale-105 active:scale-95">
+                <Link href="/checkout">Checkout Now</Link>
+              </Button>
             </CardFooter>
           </Card>
         </div>
