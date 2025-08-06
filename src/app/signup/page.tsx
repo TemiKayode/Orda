@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, MailCheck } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import type { Provider } from '@supabase/supabase-js';
@@ -21,6 +21,7 @@ export default function SignupPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
+  const [signupSuccess, setSignupSuccess] = useState(false);
   const { toast } = useToast();
   const router = useRouter();
 
@@ -49,14 +50,7 @@ export default function SignupPage() {
 
         if (profileError) throw profileError;
         
-         toast({
-          title: "Account Created Successfully!",
-          description: "Please check your email for a verification link to activate your account before logging in.",
-          duration: 5000,
-        });
-
-        // Redirect to login page
-        router.push('/login');
+        setSignupSuccess(true);
       }
 
     } catch (error: any) => {
@@ -93,6 +87,28 @@ export default function SignupPage() {
     }
   }
 
+  if (signupSuccess) {
+    return (
+       <div className="min-h-screen flex items-center justify-center bg-background p-4">
+          <Card className="w-full max-w-sm text-center">
+            <CardHeader>
+               <div className="mx-auto bg-green-100 p-3 rounded-full w-fit">
+                <MailCheck className="h-10 w-10 text-green-600" />
+              </div>
+              <CardTitle className="text-2xl mt-4">Confirm your email</CardTitle>
+              <CardDescription>
+                We've sent a verification link to <strong>{email}</strong>. Please check your inbox and click the link to activate your account.
+              </CardDescription>
+            </CardHeader>
+            <CardFooter className="flex justify-center">
+                <Button asChild>
+                    <Link href="/login">Back to Login</Link>
+                </Button>
+            </CardFooter>
+          </Card>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
