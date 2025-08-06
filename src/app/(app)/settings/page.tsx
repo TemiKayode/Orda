@@ -7,7 +7,6 @@ import { Settings, Bell, Palette, Languages, FileText, Shield, Trash2 } from 'lu
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useLanguage } from '@/hooks/use-language';
 import {
@@ -35,7 +34,7 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-8">
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 mb-8">
         <Settings className="h-8 w-8" />
         <h1 className="text-3xl font-bold">Settings</h1>
       </div>
@@ -121,7 +120,7 @@ export default function SettingsPage() {
                   <AlertDialogDescription>
                     This action cannot be undone. This will permanently delete your
                     account and remove your data from our servers.
-                  </dlialogDescription>
+                  </AlertDialogDescription>
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
