@@ -51,14 +51,15 @@ export default function SignupPage() {
         if (profileError) throw profileError;
         
          toast({
-          title: "Account Created",
-          description: "Welcome to Orda! Please check your email for a verification link.",
+          title: "Account Created Successfully!",
+          description: "Please check your email for a verification link to activate your account before logging in.",
+          duration: 5000,
         });
 
         // Redirect to login page after a short delay
         setTimeout(() => {
           router.push('/login');
-        }, 2000);
+        }, 3000);
       }
 
     } catch (error: any) {
