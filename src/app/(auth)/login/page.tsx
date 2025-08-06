@@ -27,6 +27,7 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
+      const auth = getAuth();
       await signInWithEmailAndPassword(auth, email, password);
       // Successful sign-in is handled by the onAuthStateChanged listener in the header
       // For now, we can redirect manually.
