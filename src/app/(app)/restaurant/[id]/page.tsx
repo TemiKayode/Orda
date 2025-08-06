@@ -2,10 +2,8 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import Image from 'next/image';
-import { getVendors } from '@/services/vendorService';
-import { getMenuItemsByVendor } from '@/services/menuService';
 import { Star, Clock, ShoppingCart, Minus, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
@@ -13,8 +11,9 @@ import { Separator } from '@/components/ui/separator';
 import Menu from '@/components/menu';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-
-const allVendors = getVendors();
+import { collection, query, where, onSnapshot, getDoc, doc } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(price);
@@ -30,10 +29,66 @@ type CartItem = {
 
 export default function RestaurantPage({ params }: { params: { id: string } }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [vendor, setVendor] = useState<any>(null);
+  const [menuItems, setMenuItems] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const { id } = params;
-  
-  const vendor = useMemo(() => allVendors.find((v) => v.id === id), [id]);
-  const menuItems = useMemo(() => getMenuItemsByVendor(id), [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    setLoading(true);
+
+    // Fetch Vendor Details
+    const vendorDocRef = doc(db, 'vendors', id);
+    const unsubscribeVendor = onSnapshot(vendorDocRef, (doc) => {
+      if (doc.exists()) {
+        setVendor({ id: doc.id, ...doc.data() });
+      } else {
+        notFound();
+      }
+    });
+
+    // Fetch Menu Items
+    const menuItemsQuery = query(collection(db, 'menuItems'), where('vendorId', '==', id));
+    const unsubscribeMenu = onSnapshot(menuItemsQuery, (snapshot) => {
+      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+      setMenuItems(items);
+      setLoading(false);
+    });
+
+    return () => {
+      unsubscribeVendor();
+      unsubscribeMenu();
+    };
+
+  }, [id]);
+
+
+  if (loading) {
+    return (
+        <div className="space-y-8">
+             <Card className="overflow-hidden">
+                <Skeleton className="h-48 w-full" />
+                <CardContent className="p-6 space-y-4">
+                    <Skeleton className="h-10 w-3/4" />
+                    <Skeleton className="h-6 w-1/2" />
+                    <Skeleton className="h-5 w-full" />
+                </CardContent>
+            </Card>
+             <div className="grid md:grid-cols-12 gap-8">
+                <div className="md:col-span-8 lg:col-span-9 space-y-4">
+                    <Skeleton className="h-12 w-1/4" />
+                    <div className="grid sm:grid-cols-2 gap-6">
+                        <Skeleton className="h-40 w-full" />
+                        <Skeleton className="h-40 w-full" />
+                         <Skeleton className="h-40 w-full" />
+                        <Skeleton className="h-40 w-full" />
+                    </div>
+                </div>
+             </div>
+        </div>
+    )
+  }
 
   if (!vendor) {
     notFound();

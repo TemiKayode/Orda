@@ -10,9 +10,9 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, PlusCircle, Search, Utensils, GlassWater, Pill } from "lucide-react";
-import { getVendors } from "@/services/vendorService";
-
-const allVendors = getVendors();
+import { useEffect, useState } from "react";
+import { collection, onSnapshot } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
@@ -24,6 +24,20 @@ const VendorIcon = ({ type }: { type: string }) => {
 }
 
 export default function AdminVendorsPage() {
+    const [allVendors, setAllVendors] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        setLoading(true);
+        const unsubscribe = onSnapshot(collection(db, 'vendors'), (snapshot) => {
+            const vendorsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            setAllVendors(vendorsData);
+            setLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, []);
+
 
     return (
         <Card>
@@ -53,7 +67,13 @@ export default function AdminVendorsPage() {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {allVendors.map((vendor) => (
+                        {loading ? (
+                            <TableRow>
+                                <TableCell colSpan={5} className="h-24 text-center">
+                                    Loading vendors...
+                                </TableCell>
+                            </TableRow>
+                        ) : allVendors.map((vendor) => (
                             <TableRow key={vendor.id}>
                                 <TableCell className="font-medium">
                                     <div className="flex items-center gap-3">

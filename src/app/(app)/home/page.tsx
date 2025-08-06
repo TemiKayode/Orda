@@ -1,18 +1,16 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Slider } from '@/components/ui/slider';
-import { Map, List, Star, Utensils, GlassWater, Pill, Package, Clock, MapPin } from 'lucide-react';
+import { Map, List, Star, Utensils, GlassWater, Pill, Package, MapPin } from 'lucide-react';
 import Image from 'next/image';
-import { getVendors } from '@/services/vendorService';
 import Link from 'next/link';
-
-const allVendors = getVendors();
+import { collection, onSnapshot } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
@@ -23,6 +21,20 @@ const VendorIcon = ({ type }: { type: string }) => {
     default: return <Utensils className="h-5 w-5 text-accent" />;
   }
 }
+
+const VendorCardSkeleton = () => (
+    <Card>
+        <Skeleton className="h-40 w-full" />
+        <CardContent className="p-4 space-y-2">
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-4 w-1/2" />
+            <Skeleton className="h-4 w-full" />
+        </CardContent>
+        <CardFooter>
+            <Skeleton className="h-10 w-full" />
+        </CardFooter>
+    </Card>
+)
 
 const VendorCard = ({ vendor }: { vendor: any }) => (
   <Card className="overflow-hidden hover:shadow-lg transition-shadow duration-300">
@@ -82,12 +94,25 @@ const FeaturedVendorCard = ({ vendor }: { vendor: any }) => (
 )
 
 export default function HomePage() {
+  const [allVendors, setAllVendors] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState('list');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
   const [deliveryTime, setDeliveryTime] = useState([120]);
   const [locationQuery, setLocationQuery] = useState('');
+
+  useEffect(() => {
+    setLoading(true);
+    const unsubscribe = onSnapshot(collection(db, 'vendors'), (snapshot) => {
+        const vendorsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        setAllVendors(vendorsData);
+        setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const filteredVendors = useMemo(() => {
     return allVendors.filter(vendor => {
@@ -99,9 +124,11 @@ export default function HomePage() {
 
       return matchesSearch && matchesCategory && matchesPrice && matchesDeliveryTime && matchesLocation;
     });
-  }, [searchQuery, selectedCategory, priceRange, deliveryTime, locationQuery]);
+  }, [allVendors, searchQuery, selectedCategory, priceRange, deliveryTime, locationQuery]);
   
-  const featuredVendors = allVendors.filter(v => v.featured && (selectedCategory === 'all' || v.type === selectedCategory));
+  const featuredVendors = useMemo(() => {
+    return allVendors.filter(v => v.featured && (selectedCategory === 'all' || v.type === selectedCategory));
+  }, [allVendors, selectedCategory]);
   
   const categories = [
     { name: 'All', value: 'all', icon: <Utensils className="h-6 w-6" /> },
@@ -162,27 +189,39 @@ export default function HomePage() {
           </Button>
         </div>
       </div>
-
-      {featuredVendors.length > 0 && selectedCategory !== 'courier' && (
+    
+      {loading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <VendorCardSkeleton />
+            <VendorCardSkeleton />
+        </div>
+      ) : featuredVendors.length > 0 && selectedCategory !== 'courier' ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {featuredVendors.map(vendor => <FeaturedVendorCard key={vendor.id} vendor={vendor} />)}
         </div>
-      )}
+      ) : null}
+
 
       <div>
         <h2 className="text-2xl font-bold mb-4">
           {selectedCategory === 'all' ? 'All Vendors' : `All ${categories.find(c => c.value === selectedCategory)?.name}`}
         </h2>
         {viewMode === 'list' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredVendors.length > 0 ? (
-              filteredVendors.map((vendor) => (
-                <VendorCard key={vendor.id} vendor={vendor} />
-              ))
-            ) : (
-              <p className="text-muted-foreground col-span-full text-center py-10">No vendors match your current filters.</p>
-            )}
-          </div>
+          loading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[...Array(6)].map((_, i) => <VendorCardSkeleton key={i} />)}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredVendors.length > 0 ? (
+                filteredVendors.map((vendor) => (
+                  <VendorCard key={vendor.id} vendor={vendor} />
+                ))
+              ) : (
+                <p className="text-muted-foreground col-span-full text-center py-10">No vendors match your current filters.</p>
+              )}
+            </div>
+          )
         ) : (
           <Card className="h-[500px] flex items-center justify-center">
             <CardContent className="text-center">
