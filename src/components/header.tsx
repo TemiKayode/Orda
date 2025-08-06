@@ -14,6 +14,7 @@ import {
   MessageSquare,
   History,
   Settings,
+  Wallet,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -99,6 +100,12 @@ export function Header() {
                        <History className="h-4 w-4" />
                        <span>{t('orders')}</span>
                      </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/wallet" className="flex items-center gap-2">
+                      <Wallet className="h-4 w-4" />
+                      <span>Wallet</span>
+                    </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
                      <Link href="/settings" className="flex items-center gap-2">
