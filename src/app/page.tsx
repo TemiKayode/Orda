@@ -15,6 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar as CalendarComponent } from '@/components/ui/calendar';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import Link from 'next/link';
 
 const allVendors = getVendors();
 
@@ -48,7 +49,9 @@ const VendorCard = ({ vendor }: { vendor: any }) => (
       </div>
     </CardContent>
     <CardFooter className="p-4 pt-0">
-      <Button className="w-full">View Menu</Button>
+      <Button asChild className="w-full">
+        <Link href={`/restaurant/${vendor.id}`}>View Menu</Link>
+      </Button>
     </CardFooter>
   </Card>
 );
@@ -74,6 +77,11 @@ const FeaturedVendorCard = ({ vendor }: { vendor: any }) => (
                 <span className="text-md font-semibold">{vendor.price}</span>
             </div>
         </CardContent>
+        <CardFooter className="p-4 pt-0">
+          <Button asChild className="w-full">
+            <Link href={`/restaurant/${vendor.id}`}>View Menu</Link>
+          </Button>
+      </CardFooter>
     </Card>
 )
 
