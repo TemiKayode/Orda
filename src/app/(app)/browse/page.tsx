@@ -7,7 +7,7 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Slider } from '@/components/ui/slider';
-import { Map, List, Star, Utensils, GlassWater, Pill, Calendar, Clock } from 'lucide-react';
+import { Map, List, Star, Utensils, GlassWater, Pill, Calendar, Clock, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import { getVendors } from '@/services/vendorService';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -84,6 +84,7 @@ export default function BrowsePage() {
   const [deliveryTime, setDeliveryTime] = useState([120]);
   const [deliveryOption, setDeliveryOption] = useState('asap');
   const [scheduledDate, setScheduledDate] = useState<Date | undefined>();
+  const [locationQuery, setLocationQuery] = useState('');
 
   const filteredVendors = useMemo(() => {
     return allVendors.filter(vendor => {
@@ -92,9 +93,12 @@ export default function BrowsePage() {
       const matchesPrice = priceRange === 'all' || vendor.price === priceRange;
       const matchesDeliveryTime = vendor.deliveryTime <= deliveryTime[0];
 
-      return matchesSearch && matchesCuisine && matchesPrice && matchesDeliveryTime;
+      // Placeholder for location filtering
+      const matchesLocation = locationQuery === '' || true; 
+
+      return matchesSearch && matchesCuisine && matchesPrice && matchesDeliveryTime && matchesLocation;
     });
-  }, [searchQuery, cuisine, priceRange, deliveryTime]);
+  }, [searchQuery, cuisine, priceRange, deliveryTime, locationQuery]);
   
   const featuredVendors = allVendors.filter(v => v.featured);
   
@@ -114,13 +118,21 @@ export default function BrowsePage() {
       
       <Card>
         <CardContent className="p-4 flex flex-wrap gap-4 items-center">
+            <div className="relative flex-grow min-w-[200px]">
+                <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input 
+                  placeholder="Enter your delivery address" 
+                  className="pl-10"
+                  value={locationQuery}
+                  onChange={(e) => setLocationQuery(e.target.value)}
+                />
+            </div>
             <Input 
               placeholder="Search vendors or items..." 
               className="flex-grow min-w-[200px]"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <Input placeholder="Your location (e.g., Ogo-Oluwa)" className="flex-grow min-w-[200px]" />
             <Select value={cuisine} onValueChange={setCuisine}>
                 <SelectTrigger className="w-full md:w-[180px]">
                     <SelectValue placeholder="Cuisine" />
