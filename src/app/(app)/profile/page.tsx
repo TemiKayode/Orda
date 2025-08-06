@@ -10,11 +10,10 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { User, Shield, Award, HelpCircle, History, Settings, LogOut, Upload } from 'lucide-react';
 import { onAuthStateChanged, User as FirebaseUser, signOut } from 'firebase/auth';
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { doc, onSnapshot, setDoc } from "firebase/firestore";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -42,15 +41,22 @@ export default function ProfilePage() {
     const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);
-        const unsubscribeFirestore = onSnapshot(doc(db, "users", currentUser.uid), (doc) => {
-            if (doc.exists()) {
-                setUserData(doc.data());
-            } else {
-                console.log("No such user document!");
-            }
-            setLoading(false);
-        });
-        return () => unsubscribeFirestore();
+        // Fetch profile from Supabase
+        const fetchProfile = async () => {
+          const { data, error } = await supabase
+            .from('profiles')
+            .select('*')
+            .eq('id', currentUser.uid)
+            .single();
+
+          if (error) {
+            console.error('Error fetching profile:', error);
+          } else {
+            setUserData(data);
+          }
+          setLoading(false);
+        };
+        fetchProfile();
       } else {
         router.push('/login');
         setLoading(false);
@@ -97,9 +103,15 @@ export default function ProfilePage() {
         .from('user-uploads')
         .getPublicUrl(fileName);
 
-      await setDoc(doc(db, 'users', user.uid), {
-        photoURL: publicUrl
-      }, { merge: true });
+      const { error: updateError } = await supabase
+        .from('profiles')
+        .update({ avatar_url: publicUrl })
+        .eq('id', user.uid);
+
+      if (updateError) throw updateError;
+      
+      // Refresh user data
+      setUserData((prev: any) => ({ ...prev, avatar_url: publicUrl }));
 
       toast({
         title: 'Avatar Updated',
@@ -132,8 +144,8 @@ export default function ProfilePage() {
       <header className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
         <div className="relative group">
             <Avatar className="h-24 w-24 border-4 border-primary/20">
-                <AvatarImage src={userData?.photoURL || user.photoURL || 'https://placehold.co/100x100.png'} alt="User" data-ai-hint="user avatar" />
-                <AvatarFallback className="text-3xl">{userData?.name?.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
+                <AvatarImage src={userData?.avatar_url || 'https://placehold.co/100x100.png'} alt="User" data-ai-hint="user avatar" />
+                <AvatarFallback className="text-3xl">{userData?.full_name?.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
             </Avatar>
              <div 
                 className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-full opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
@@ -152,7 +164,7 @@ export default function ProfilePage() {
              {uploading && <div className="absolute inset-0 bg-black/70 flex items-center justify-center rounded-full"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div></div>}
         </div>
         <div>
-          <h1 className="text-3xl font-bold text-center sm:text-left">Hi, {userData?.name || user.email}!</h1>
+          <h1 className="text-3xl font-bold text-center sm:text-left">Hi, {userData?.full_name || user.email}!</h1>
           <p className="text-muted-foreground text-center sm:text-left">Manage your profile, orders, and settings.</p>
         </div>
       </header>
@@ -167,7 +179,7 @@ export default function ProfilePage() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" value={userData?.name || ''} disabled />
+                <Input id="name" value={userData?.full_name || ''} disabled />
                  <p className="text-xs text-muted-foreground">Full name cannot be changed.</p>
               </div>
               <div className="space-y-2">

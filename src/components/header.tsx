@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Link from 'next/link';
@@ -27,24 +26,38 @@ import {
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { useState, useEffect } from 'react';
-import { getAuth, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
-import { app } from '@/lib/firebase';
 import { useLanguage } from '@/hooks/use-language';
-
-const auth = getAuth(app);
+import { supabase } from '@/lib/supabase';
+import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 export function Header() {
-  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [user, setUser] = useState<SupabaseUser | null>(null);
   const [loading, setLoading] = useState(true);
   const { t, setLanguage } = useLanguage();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
       setLoading(false);
     });
-    return () => unsubscribe();
+    
+    // Check initial session
+    const checkSession = async () => {
+        const { data } = await supabase.auth.getSession();
+        setUser(data.session?.user ?? null);
+        setLoading(false);
+    }
+    checkSession();
+
+    return () => {
+      subscription?.unsubscribe();
+    };
   }, []);
+  
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    window.location.href = '/login';
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -114,7 +127,7 @@ export function Header() {
                      </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={() => auth.signOut()} className="flex items-center gap-2">
+                  <DropdownMenuItem onClick={handleLogout} className="flex items-center gap-2">
                     <LogOut className="h-4 w-4" />
                     <span>{t('log_out')}</span>
                   </DropdownMenuItem>
