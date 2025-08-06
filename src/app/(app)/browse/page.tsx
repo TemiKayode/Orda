@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -14,7 +15,7 @@ import { Calendar as CalendarComponent } from '@/components/ui/calendar';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 
-const vendors = getVendors();
+const allVendors = getVendors();
 
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
@@ -77,11 +78,25 @@ const FeaturedVendorCard = ({ vendor }: { vendor: any }) => (
 
 export default function BrowsePage() {
   const [viewMode, setViewMode] = useState('list');
-  const [deliveryTime, setDeliveryTime] = useState([60]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [cuisine, setCuisine] = useState('all');
+  const [priceRange, setPriceRange] = useState('all');
+  const [deliveryTime, setDeliveryTime] = useState([120]);
   const [deliveryOption, setDeliveryOption] = useState('asap');
   const [scheduledDate, setScheduledDate] = useState<Date | undefined>();
 
-  const featuredVendors = vendors.filter(v => v.featured);
+  const filteredVendors = useMemo(() => {
+    return allVendors.filter(vendor => {
+      const matchesSearch = vendor.name.toLowerCase().includes(searchQuery.toLowerCase()) || vendor.cuisine.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesCuisine = cuisine === 'all' || vendor.cuisine === cuisine;
+      const matchesPrice = priceRange === 'all' || vendor.price === priceRange;
+      const matchesDeliveryTime = vendor.deliveryTime <= deliveryTime[0];
+
+      return matchesSearch && matchesCuisine && matchesPrice && matchesDeliveryTime;
+    });
+  }, [searchQuery, cuisine, priceRange, deliveryTime]);
+  
+  const featuredVendors = allVendors.filter(v => v.featured);
   
   return (
     <div className="space-y-8">
@@ -99,32 +114,39 @@ export default function BrowsePage() {
       
       <Card>
         <CardContent className="p-4 flex flex-wrap gap-4 items-center">
-            <Input placeholder="Search vendors or items..." className="flex-grow min-w-[200px]" />
+            <Input 
+              placeholder="Search vendors or items..." 
+              className="flex-grow min-w-[200px]"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
             <Input placeholder="Your location (e.g., Ogo-Oluwa)" className="flex-grow min-w-[200px]" />
-            <Select>
+            <Select value={cuisine} onValueChange={setCuisine}>
                 <SelectTrigger className="w-full md:w-[180px]">
                     <SelectValue placeholder="Cuisine" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="nigerian">Nigerian</SelectItem>
-                    <SelectItem value="grill">Grill</SelectItem>
-                    <SelectItem value="groceries">Groceries</SelectItem>
-                    <SelectItem value="meds">Meds</SelectItem>
+                    <SelectItem value="all">All Cuisines</SelectItem>
+                    <SelectItem value="Nigerian">Nigerian</SelectItem>
+                    <SelectItem value="Grill">Grill</SelectItem>
+                    <SelectItem value="Groceries">Groceries</SelectItem>
+                    <SelectItem value="Meds">Meds</SelectItem>
                 </SelectContent>
             </Select>
-            <Select>
+            <Select value={priceRange} onValueChange={setPriceRange}>
                 <SelectTrigger className="w-full md:w-[180px]">
                     <SelectValue placeholder="Price Range" />
                 </SelectTrigger>
                 <SelectContent>
-                    <SelectItem value="1">$</SelectItem>
-                    <SelectItem value="2">$$</SelectItem>
-                    <SelectItem value="3">$$$</SelectItem>
+                    <SelectItem value="all">All Prices</SelectItem>
+                    <SelectItem value="$">$</SelectItem>
+                    <SelectItem value="$$">$$</SelectItem>
+                    <SelectItem value="$$$">$$$</SelectItem>
                 </SelectContent>
             </Select>
             <div className="w-full md:w-[200px] space-y-2">
                 <label className="text-sm font-medium">Max Delivery Time: {deliveryTime[0]} min</label>
-                <Slider defaultValue={[60]} max={120} step={5} onValueChange={setDeliveryTime} />
+                <Slider defaultValue={[120]} max={120} step={5} onValueChange={setDeliveryTime} value={deliveryTime} />
             </div>
             <div className="flex items-center gap-4">
               <RadioGroup value={deliveryOption} onValueChange={setDeliveryOption} className="flex">
@@ -165,9 +187,13 @@ export default function BrowsePage() {
         <h2 className="text-2xl font-bold mb-4">All Vendors</h2>
         {viewMode === 'list' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {vendors.map((vendor) => (
-              <VendorCard key={vendor.id} vendor={vendor} />
-            ))}
+            {filteredVendors.length > 0 ? (
+              filteredVendors.map((vendor) => (
+                <VendorCard key={vendor.id} vendor={vendor} />
+              ))
+            ) : (
+              <p className="text-muted-foreground col-span-full">No vendors match your current filters.</p>
+            )}
           </div>
         ) : (
           <Card className="h-[500px] flex items-center justify-center">
