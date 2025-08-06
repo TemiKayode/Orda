@@ -22,8 +22,8 @@ const vendors = [
 ];
 
 export function getVendors() {
-    // Here you would implement logic to filter vendors based on location,
-    // cuisine, price, etc. using data from Firestore.
-    // For now, we return the whole list.
+    // This function would ideally fetch from Firestore.
+    // The component using this service should handle the async nature
+    // of fetching data from a real database.
     return vendors;
 }

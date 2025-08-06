@@ -124,9 +124,15 @@ const menuItems = [
 ]
 
 export function getMenuItems() {
+    // This function would ideally fetch from Firestore.
+    // The component using this service should handle the async nature
+    // of fetching data from a real database.
     return menuItems;
 }
 
 export function getMenuItemsByVendor(vendorId: string) {
+    // This function would ideally fetch from Firestore.
+    // The component using this service should handle the async nature
+    // of fetching data from a real database.
     return menuItems.filter(item => item.vendorId === vendorId);
 }
