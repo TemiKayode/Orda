@@ -27,7 +27,7 @@ export async function getVendors() {
       rating: vendor.rating ?? 4.5,
       deliveryTime: vendor.delivery_time_minutes ?? 25,
       price: vendor.price_range ?? '$$',
-      type: 'restaurant', // Assuming all are restaurants for now
+      type: vendor.type ?? 'restaurant',
       featured: vendor.is_featured ?? false
     }));
   } catch (error) {
