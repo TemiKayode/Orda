@@ -43,6 +43,13 @@ export default function SignupPage() {
       if (error) throw error;
       
       if (data.user) {
+         // Also insert into the public.profiles table
+        const { error: profileError } = await supabase
+          .from('profiles')
+          .insert({ id: data.user.id, full_name: name, email: email });
+
+        if (profileError) throw profileError;
+        
          toast({
           title: "Account Created",
           description: "Welcome to Orda! Please check your email for a verification link.",
@@ -177,3 +184,5 @@ export default function SignupPage() {
     </div>
   );
 }
+
+    
