@@ -25,12 +25,14 @@ import { Input } from './ui/input';
 import { useState, useEffect } from 'react';
 import { getAuth, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { app } from '@/lib/firebase';
+import { useLanguage } from '@/hooks/use-language';
 
 const auth = getAuth(app);
 
 export function Header() {
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const { t, setLanguage } = useLanguage();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -48,7 +50,7 @@ export function Header() {
         </Link>
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search for anything..." className="pl-10" />
+          <Input placeholder={t('search_placeholder')} className="pl-10" />
         </div>
         <nav className="flex items-center space-x-2 ml-6">
           <Button variant="ghost" size="icon" asChild>
@@ -65,10 +67,10 @@ export function Header() {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Language</DropdownMenuLabel>
+              <DropdownMenuLabel>{t('language')}</DropdownMenuLabel>
               <DropdownMenuSeparator />
-              <DropdownMenuItem>English</DropdownMenuItem>
-              <DropdownMenuItem>Yoruba</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setLanguage('en')}>English</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setLanguage('yo')}>Yoruba</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -81,15 +83,15 @@ export function Header() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuLabel>{t('my_account')}</DropdownMenuLabel>
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild><Link href="/profile">Profile</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/track-order">Orders</Link></DropdownMenuItem>
-                  <DropdownMenuItem asChild><Link href="/settings">Settings</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="/profile">{t('profile')}</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="/track-order">{t('orders')}</Link></DropdownMenuItem>
+                  <DropdownMenuItem asChild><Link href="/settings">{t('settings')}</Link></DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => auth.signOut()}>
                     <LogOut className="mr-2 h-4 w-4" />
-                    <span>Log out</span>
+                    <span>{t('log_out')}</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -97,12 +99,12 @@ export function Header() {
               <div className="flex items-center gap-2">
                 <Button asChild variant="ghost">
                   <Link href="/login">
-                    <LogIn /> Login
+                    <LogIn /> {t('login')}
                   </Link>
                 </Button>
                 <Button asChild>
                   <Link href="/signup">
-                    <UserPlus /> Sign Up
+                    <UserPlus /> {t('sign_up')}
                   </Link>
                 </Button>
               </div>
