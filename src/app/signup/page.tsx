@@ -53,7 +53,7 @@ export default function SignupPage() {
         setSignupSuccess(true);
       }
 
-    } catch (error: any) => {
+    } catch (error: any) {
       console.error("Supabase Auth Error:", error);
       toast({
         variant: "destructive",
