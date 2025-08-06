@@ -10,12 +10,12 @@ import { Map, List, Star, Utensils, GlassWater, Pill } from 'lucide-react';
 import Image from 'next/image';
 
 const vendors = [
-  { id: 1, name: 'Mama\'s Kitchen', type: 'restaurant', cuisine: 'Nigerian', price: '$$', deliveryTime: 30, rating: 4.5, image: 'https://placehold.co/600x400.png', featured: true, data-ai-hint: 'nigerian food' },
-  { id: 2, name: 'ShopEasy Supermarket', type: 'supermarket', cuisine: 'Groceries', price: '$$', deliveryTime: 45, rating: 4.2, image: 'https://placehold.co/600x400.png', data-ai-hint: 'supermarket aisle' },
-  { id: 3, name: 'HealthFirst Pharmacy', type: 'pharmacy', cuisine: 'Meds', price: '$$$', deliveryTime: 20, rating: 4.8, image: 'https://placehold.co/600x400.png', data-ai-hint: 'pharmacy counter' },
-  { id: 4, name: 'The Chop House', type: 'restaurant', cuisine: 'Grill', price: '$$$', deliveryTime: 50, rating: 4.6, image: 'https://placehold.co/600x400.png', featured: true, data-ai-hint: 'grilled meat' },
-  { id: 5, name: 'Daily Needs Grocers', type: 'supermarket', cuisine: 'Groceries', price: '$', deliveryTime: 35, rating: 4.0, image: 'https://placehold.co/600x400.png', data-ai-hint: 'fresh produce' },
-  { id: 6, name: 'Wellness Pharmacy', type: 'pharmacy', cuisine: 'Meds', price: '$$', deliveryTime: 25, rating: 4.7, image: 'https://placehold.co/600x400.png', data-ai-hint: 'vitamins supplements' },
+  { id: 1, name: 'Mama\'s Kitchen', type: 'restaurant', cuisine: 'Nigerian', price: '$$', deliveryTime: 30, rating: 4.5, image: 'https://placehold.co/600x400.png', featured: true, 'data-ai-hint': 'nigerian food' },
+  { id: 2, name: 'ShopEasy Supermarket', type: 'supermarket', cuisine: 'Groceries', price: '$$', deliveryTime: 45, rating: 4.2, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'supermarket aisle' },
+  { id: 3, name: 'HealthFirst Pharmacy', type: 'pharmacy', cuisine: 'Meds', price: '$$$', deliveryTime: 20, rating: 4.8, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'pharmacy counter' },
+  { id: 4, name: 'The Chop House', type: 'restaurant', cuisine: 'Grill', price: '$$$', deliveryTime: 50, rating: 4.6, image: 'https://placehold.co/600x400.png', featured: true, 'data-ai-hint': 'grilled meat' },
+  { id: 5, name: 'Daily Needs Grocers', type: 'supermarket', cuisine: 'Groceries', price: '$', deliveryTime: 35, rating: 4.0, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'fresh produce' },
+  { id: 6, name: 'Wellness Pharmacy', type: 'pharmacy', cuisine: 'Meds', price: '$$', deliveryTime: 25, rating: 4.7, image: 'https://placehold.co/600x400.png', 'data-ai-hint': 'vitamins supplements' },
 ];
 
 const VendorIcon = ({ type }: { type: string }) => {
