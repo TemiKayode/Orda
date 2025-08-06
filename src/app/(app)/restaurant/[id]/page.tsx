@@ -15,8 +15,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { getVendors } from '@/services/vendorService';
 import { getMenuItemsByVendor } from '@/services/menuService';
 
-const allVendors = getVendors();
-
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(price);
 };
@@ -31,11 +29,27 @@ type CartItem = {
 
 export default function RestaurantPage({ params }: { params: { id: string } }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [vendor, setVendor] = useState<any>(null);
+  const [menuItems, setMenuItems] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const { id } = params;
-
-  const vendor = useMemo(() => allVendors.find((v) => v.id === id), [id]);
-  const menuItems = useMemo(() => getMenuItemsByVendor(id), [id]);
-  const [loading, setLoading] = useState(false);
+  
+  useEffect(() => {
+    const fetchData = async () => {
+        setLoading(true);
+        const allVendors = await getVendors();
+        const currentVendor = allVendors.find((v: any) => v.id === id);
+        
+        if (currentVendor) {
+            setVendor(currentVendor);
+            const items = await getMenuItemsByVendor(id);
+            setMenuItems(items);
+        }
+        
+        setLoading(false);
+    };
+    fetchData();
+  }, [id])
 
 
   if (loading) {

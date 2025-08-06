@@ -13,8 +13,6 @@ import { MoreHorizontal, PlusCircle, Search, Utensils, GlassWater, Pill } from "
 import { useEffect, useState } from "react";
 import { getVendors } from "@/services/vendorService";
 
-const allVendors = getVendors();
-
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
     case 'restaurant': return <Utensils className="h-5 w-5 text-muted-foreground" />;
@@ -25,7 +23,18 @@ const VendorIcon = ({ type }: { type: string }) => {
 }
 
 export default function AdminVendorsPage() {
-    const [loading, setLoading] = useState(false);
+    const [allVendors, setAllVendors] = useState<any[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchVendors = async () => {
+            setLoading(true);
+            const vendors = await getVendors();
+            setAllVendors(vendors);
+            setLoading(false);
+        }
+        fetchVendors();
+    }, [])
 
     return (
         <Card>

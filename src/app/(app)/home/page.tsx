@@ -11,8 +11,6 @@ import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 import { getVendors } from '@/services/vendorService';
 
-const allVendors = getVendors();
-
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
     case 'restaurant': return <Utensils className="h-5 w-5 text-accent" />;
@@ -95,7 +93,8 @@ const FeaturedVendorCard = ({ vendor }: { vendor: any }) => (
 )
 
 export default function HomePage() {
-  const [loading, setLoading] = useState(false);
+  const [allVendors, setAllVendors] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [viewMode, setViewMode] = useState('list');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -103,9 +102,20 @@ export default function HomePage() {
   const [deliveryTime, setDeliveryTime] = useState([120]);
   const [locationQuery, setLocationQuery] = useState('');
 
+  useEffect(() => {
+    const fetchVendors = async () => {
+        setLoading(true);
+        const vendors = await getVendors();
+        setAllVendors(vendors);
+        setLoading(false);
+    }
+    fetchVendors();
+  }, [])
+
   const filteredVendors = useMemo(() => {
+    if (!allVendors) return [];
     return allVendors.filter(vendor => {
-      const matchesSearch = vendor.name.toLowerCase().includes(searchQuery.toLowerCase()) || vendor.cuisine.toLowerCase().includes(searchQuery.toLowerCase());
+      const matchesSearch = vendor.name.toLowerCase().includes(searchQuery.toLowerCase()) || (vendor.cuisine && vendor.cuisine.toLowerCase().includes(searchQuery.toLowerCase()));
       const matchesCategory = selectedCategory === 'all' || vendor.type === selectedCategory;
       const matchesPrice = priceRange === 'all' || vendor.price === priceRange;
       const matchesDeliveryTime = vendor.deliveryTime <= deliveryTime[0];
@@ -116,6 +126,7 @@ export default function HomePage() {
   }, [allVendors, searchQuery, selectedCategory, priceRange, deliveryTime, locationQuery]);
   
   const featuredVendors = useMemo(() => {
+    if (!allVendors) return [];
     return allVendors.filter(v => v.featured && (selectedCategory === 'all' || v.type === selectedCategory));
   }, [allVendors, selectedCategory]);
   
