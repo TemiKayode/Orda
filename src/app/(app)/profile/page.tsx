@@ -9,8 +9,6 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { User, Shield, Award, HelpCircle, History, Settings, LogOut, Upload } from 'lucide-react';
-import { onAuthStateChanged, User as FirebaseUser, signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -26,10 +24,11 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { supabase } from '@/lib/supabase';
+import type { User as SupabaseUser } from '@supabase/supabase-js';
 
 
 export default function ProfilePage() {
-  const [user, setUser] = useState<FirebaseUser | null>(null);
+  const [user, setUser] = useState<SupabaseUser | null>(null);
   const [userData, setUserData] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [uploading, setUploading] = useState(false);
@@ -38,15 +37,15 @@ export default function ProfilePage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
-      if (currentUser) {
-        setUser(currentUser);
+    const fetchUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setUser(user);
         // Fetch profile from Supabase
-        const fetchProfile = async () => {
-          const { data, error } = await supabase
+        const { data, error } = await supabase
             .from('profiles')
             .select('*')
-            .eq('id', currentUser.uid)
+            .eq('id', user.id)
             .single();
 
           if (error) {
@@ -54,15 +53,12 @@ export default function ProfilePage() {
           } else {
             setUserData(data);
           }
-          setLoading(false);
-        };
-        fetchProfile();
       } else {
         router.push('/login');
-        setLoading(false);
       }
-    });
-    return () => unsubscribeAuth();
+      setLoading(false);
+    }
+    fetchUser();
   }, [router]);
 
   const handlePasswordChange = () => {
@@ -73,7 +69,7 @@ export default function ProfilePage() {
   }
 
   const handleLogout = async () => {
-    await signOut(auth);
+    await supabase.auth.signOut();
     router.push('/login');
   }
 
@@ -86,16 +82,16 @@ export default function ProfilePage() {
     if (!file || !user) return;
 
     setUploading(true);
-    const fileName = `${user.uid}-${Date.now()}.jpg`;
+    const fileName = `${user.id}-${Date.now()}.jpg`;
     
     try {
-      const { data, error } = await supabase
+      const { error: uploadError } = await supabase
         .storage
         .from('user-uploads') 
         .upload(fileName, file);
 
-      if (error) {
-        throw error;
+      if (uploadError) {
+        throw uploadError;
       }
 
       const { data: { publicUrl } } = supabase
@@ -106,7 +102,7 @@ export default function ProfilePage() {
       const { error: updateError } = await supabase
         .from('profiles')
         .update({ avatar_url: publicUrl })
-        .eq('id', user.uid);
+        .eq('id', user.id);
 
       if (updateError) throw updateError;
       

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
@@ -8,7 +9,6 @@ import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { Send, Search, MessageSquare } from 'lucide-react';
-import { db, auth } from '@/lib/firebase';
 import { 
   collection, 
   query, 
@@ -20,7 +20,8 @@ import {
   doc,
   getDoc
 } from 'firebase/firestore';
-import { onAuthStateChanged, User } from 'firebase/auth';
+import type { User } from '@supabase/supabase-js';
+import { supabase } from '@/lib/supabase';
 
 // Hardcoded user data for demonstration purposes
 // In a real app, this would come from a 'users' collection
@@ -42,24 +43,24 @@ export default function ChatPage() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      // For demonstration, we'll hardcode the user to 'customer1' if not logged in.
-      // In a real app, you would enforce login.
-      if (user) {
-        setCurrentUser(user);
-      } else {
-        // Mock user for demo
-        const mockUser: any = { uid: 'customer1' };
-        setCurrentUser(mockUser);
-      }
-    });
-    return () => unsubscribe();
+    const fetchUser = async () => {
+        const { data: { user } } = await supabase.auth.getUser();
+        if (user) {
+            setCurrentUser(user);
+        } else {
+             // For demonstration, we'll hardcode the user to 'customer1' if not logged in.
+            // In a real app, you would enforce login.
+             const mockUser: any = { id: 'customer1' };
+             setCurrentUser(mockUser);
+        }
+    }
+    fetchUser();
   }, []);
 
   useEffect(() => {
     if (!currentUser) return;
     
-    // In a real app, you would query for conversations where currentUser.uid is in participants
+    // In a real app, you would query for conversations where currentUser.id is in participants
     // For demo purposes, we will assume the user is 'customer1'
     const q = query(collection(db, 'conversations'), where('participants', 'array-contains', 'customer1'));
     
@@ -120,7 +121,7 @@ export default function ChatPage() {
     
     await addDoc(collection(db, 'conversations', selectedConversation.id, 'messages'), {
       text: newMessage,
-      senderId: currentUser.uid,
+      senderId: currentUser.id,
       timestamp: serverTimestamp(),
     });
     setNewMessage('');

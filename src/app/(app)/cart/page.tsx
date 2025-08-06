@@ -14,10 +14,10 @@ import { getVendors } from '@/services/vendorService';
 import { AiRecommendations } from '@/components/ai-recommendations';
 import Link from 'next/link';
 import { getMenuItems } from '@/services/menuService';
-import { onAuthStateChanged, User, sendEmailVerification } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import { VerificationModal } from '@/components/verification-modal';
 import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/lib/supabase';
+import type { User } from '@supabase/supabase-js';
 
 // Mock cart data. In a real app, this would come from a state management solution (e.g., Context, Redux, Zustand).
 const initialCartItems = [
@@ -41,17 +41,18 @@ export default function CartPage() {
   const { toast } = useToast();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      if (currentUser) {
-        setIsVerified(currentUser.emailVerified);
+    const fetchUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      setUser(user);
+      if (user) {
+        setIsVerified(!!user.email_confirmed_at);
       }
-    });
-    return () => unsubscribe();
+    };
+    fetchUser();
   }, []);
 
   const handleCheckoutClick = (e: React.MouseEvent) => {
-    if (user && !user.emailVerified) {
+    if (user && !isVerified) {
       e.preventDefault();
       setVerificationModalOpen(true);
     }
@@ -60,7 +61,7 @@ export default function CartPage() {
   const handleSendVerification = async () => {
     if (user) {
       try {
-        await sendEmailVerification(user);
+        await supabase.auth.resend({type: 'signup', email: user.email!});
         toast({
           title: "Verification Email Sent",
           description: "A verification link has been sent to your email address. Please check your inbox.",
