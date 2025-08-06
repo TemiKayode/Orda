@@ -31,7 +31,7 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, email, password);
       // Successful sign-in is handled by the onAuthStateChanged listener in the header
       // For now, we can redirect manually.
-      window.location.href = '/browse';
+      window.location.href = '/home';
     } catch (error: any) {
       console.error("Firebase Auth Error:", error);
       toast({

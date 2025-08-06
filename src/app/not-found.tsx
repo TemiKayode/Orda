@@ -18,7 +18,7 @@ export default function NotFound() {
             Oops! It seems like the page you were looking for has taken a detour.
           </p>
           <Button asChild>
-            <Link href="/">Go to Homepage</Link>
+            <Link href="/home">Go to Homepage</Link>
           </Button>
         </CardContent>
       </Card>
