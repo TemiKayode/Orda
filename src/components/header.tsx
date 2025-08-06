@@ -9,6 +9,7 @@ import {
   Search,
   Languages,
   UserPlus,
+  MessageSquare,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -49,6 +50,9 @@ export function Header() {
           <Input placeholder="Search for anything..." className="pl-10" />
         </div>
         <nav className="flex items-center space-x-2 ml-6">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/chat"><MessageSquare /></Link>
+          </Button>
           <Button variant="ghost" size="icon">
             <ShoppingCart />
           </Button>
