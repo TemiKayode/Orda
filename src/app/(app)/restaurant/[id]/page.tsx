@@ -11,9 +11,11 @@ import { Separator } from '@/components/ui/separator';
 import Menu from '@/components/menu';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { collection, query, where, onSnapshot, getDoc, doc } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getVendors } from '@/services/vendorService';
+import { getMenuItemsByVendor } from '@/services/menuService';
+
+const allVendors = getVendors();
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(price);
@@ -29,39 +31,11 @@ type CartItem = {
 
 export default function RestaurantPage({ params }: { params: { id: string } }) {
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [vendor, setVendor] = useState<any>(null);
-  const [menuItems, setMenuItems] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
   const { id } = params;
 
-  useEffect(() => {
-    if (!id) return;
-    setLoading(true);
-
-    // Fetch Vendor Details
-    const vendorDocRef = doc(db, 'vendors', id);
-    const unsubscribeVendor = onSnapshot(vendorDocRef, (doc) => {
-      if (doc.exists()) {
-        setVendor({ id: doc.id, ...doc.data() });
-      } else {
-        notFound();
-      }
-    });
-
-    // Fetch Menu Items
-    const menuItemsQuery = query(collection(db, 'menuItems'), where('vendorId', '==', id));
-    const unsubscribeMenu = onSnapshot(menuItemsQuery, (snapshot) => {
-      const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      setMenuItems(items);
-      setLoading(false);
-    });
-
-    return () => {
-      unsubscribeVendor();
-      unsubscribeMenu();
-    };
-
-  }, [id]);
+  const vendor = useMemo(() => allVendors.find((v) => v.id === id), [id]);
+  const menuItems = useMemo(() => getMenuItemsByVendor(id), [id]);
+  const [loading, setLoading] = useState(false);
 
 
   if (loading) {

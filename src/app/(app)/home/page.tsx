@@ -8,9 +8,10 @@ import { Input } from '@/components/ui/input';
 import { Map, List, Star, Utensils, GlassWater, Pill, Package, MapPin } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { collection, onSnapshot } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
 import { Skeleton } from '@/components/ui/skeleton';
+import { getVendors } from '@/services/vendorService';
+
+const allVendors = getVendors();
 
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
@@ -94,25 +95,13 @@ const FeaturedVendorCard = ({ vendor }: { vendor: any }) => (
 )
 
 export default function HomePage() {
-  const [allVendors, setAllVendors] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [viewMode, setViewMode] = useState('list');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
   const [deliveryTime, setDeliveryTime] = useState([120]);
   const [locationQuery, setLocationQuery] = useState('');
-
-  useEffect(() => {
-    setLoading(true);
-    const unsubscribe = onSnapshot(collection(db, 'vendors'), (snapshot) => {
-        const vendorsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        setAllVendors(vendorsData);
-        setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, []);
 
   const filteredVendors = useMemo(() => {
     return allVendors.filter(vendor => {

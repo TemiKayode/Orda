@@ -11,8 +11,9 @@ import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MoreHorizontal, PlusCircle, Search, Utensils, GlassWater, Pill } from "lucide-react";
 import { useEffect, useState } from "react";
-import { collection, onSnapshot } from "firebase/firestore";
-import { db } from "@/lib/firebase";
+import { getVendors } from "@/services/vendorService";
+
+const allVendors = getVendors();
 
 const VendorIcon = ({ type }: { type: string }) => {
   switch (type) {
@@ -24,20 +25,7 @@ const VendorIcon = ({ type }: { type: string }) => {
 }
 
 export default function AdminVendorsPage() {
-    const [allVendors, setAllVendors] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
-
-    useEffect(() => {
-        setLoading(true);
-        const unsubscribe = onSnapshot(collection(db, 'vendors'), (snapshot) => {
-            const vendorsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            setAllVendors(vendorsData);
-            setLoading(false);
-        });
-
-        return () => unsubscribe();
-    }, []);
-
+    const [loading, setLoading] = useState(false);
 
     return (
         <Card>
