@@ -34,9 +34,9 @@ export default function LoginPage() {
 
       if (error) throw error;
       
-      // Successful sign-in is handled by the onAuthStateChanged listener in the header
-      // For now, we can redirect manually.
+      // onAuthStateChange in header will handle redirect
       window.location.href = '/home';
+
     } catch (error: any) {
       console.error("Supabase Auth Error:", error);
       toast({

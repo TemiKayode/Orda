@@ -43,8 +43,8 @@ export function Header() {
     
     // Check initial session
     const checkSession = async () => {
-        const { data } = await supabase.auth.getSession();
-        setUser(data.session?.user ?? null);
+        const { data: { session } } = await supabase.auth.getSession();
+        setUser(session?.user ?? null);
         setLoading(false);
     }
     checkSession();

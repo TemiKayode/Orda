@@ -47,7 +47,7 @@ export default function SignupPage() {
           description: "Welcome to Orda! Please check your email for a verification link.",
         });
 
-        // Redirect to home page after a short delay
+        // Redirect to login page after a short delay
         setTimeout(() => {
           router.push('/login');
         }, 2000);

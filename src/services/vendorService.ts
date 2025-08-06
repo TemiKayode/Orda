@@ -1,3 +1,4 @@
+
 // In a real application, this would fetch data from Supabase
 // and perform location-based queries.
 import { supabase } from "@/lib/supabase";
