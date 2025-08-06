@@ -36,7 +36,8 @@ export default function SignupPage() {
         options: {
           data: {
             full_name: name,
-          }
+          },
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
         }
       });
 
@@ -56,13 +57,11 @@ export default function SignupPage() {
           duration: 5000,
         });
 
-        // Redirect to login page after a short delay
-        setTimeout(() => {
-          router.push('/login');
-        }, 3000);
+        // Redirect to login page
+        router.push('/login');
       }
 
-    } catch (error: any) {
+    } catch (error: any) => {
       console.error("Supabase Auth Error:", error);
       toast({
         variant: "destructive",
@@ -77,7 +76,12 @@ export default function SignupPage() {
   const handleOAuthSignIn = async (provider: Provider) => {
     setLoading(true);
     try {
-      const { error } = await supabase.auth.signInWithOAuth({ provider });
+      const { error } = await supabase.auth.signInWithOAuth({ 
+        provider,
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        }
+      });
       if (error) throw error;
     } catch (error: any) {
        console.error("Supabase OAuth Error:", error);
@@ -185,5 +189,3 @@ export default function SignupPage() {
     </div>
   );
 }
-
-    

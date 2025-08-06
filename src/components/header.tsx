@@ -29,16 +29,22 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '@/hooks/use-language';
 import { supabase } from '@/lib/supabase';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
+import { useRouter } from 'next/navigation';
 
 export function Header() {
   const [user, setUser] = useState<SupabaseUser | null>(null);
   const [loading, setLoading] = useState(true);
   const { t, setLanguage } = useLanguage();
+  const router = useRouter();
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
       setLoading(false);
+      // On successful login, redirect to home if we are on a public page
+      if (session?.user && (window.location.pathname === '/login' || window.location.pathname === '/signup')) {
+          router.push('/home');
+      }
     });
     
     // Check initial session
@@ -52,11 +58,11 @@ export function Header() {
     return () => {
       subscription?.unsubscribe();
     };
-  }, []);
+  }, [router]);
   
   const handleLogout = async () => {
     await supabase.auth.signOut();
-    window.location.href = '/login';
+    router.push('/login');
   }
 
   return (
