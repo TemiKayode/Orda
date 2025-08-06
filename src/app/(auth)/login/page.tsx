@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { useToast } from '@/hooks/use-toast';
 import { Eye, EyeOff } from 'lucide-react';
@@ -27,7 +27,6 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const auth = getAuth();
       await signInWithEmailAndPassword(auth, email, password);
       // Successful sign-in is handled by the onAuthStateChanged listener in the header
       // For now, we can redirect manually.
