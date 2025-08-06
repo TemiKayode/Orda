@@ -20,8 +20,8 @@ const orderStatuses = [
 const mockOrder = {
   id: '#ORD12345',
   items: [
-    { id: 1, name: 'Jollof Rice', quantity: 2, price: 1500, image: 'https://placehold.co/100x100.png', 'data-ai-hint': 'jollof rice' },
-    { id: 2, name: 'Suya', quantity: 1, price: 2500, image: 'https://placehold.co/100x100.png', 'data-ai-hint': 'suya skewers' },
+    { id: 1, name: 'Jollof Rice', quantity: 2, price: 1500, image: 'https://source.unsplash.com/100x100/?jollof-rice', 'data-ai-hint': 'jollof rice' },
+    { id: 2, name: 'Suya', quantity: 1, price: 2500, image: 'https://source.unsplash.com/100x100/?suya-skewers', 'data-ai-hint': 'suya skewers' },
   ],
   vendorName: 'Mama\'s Kitchen',
   total: 5500, // Including delivery

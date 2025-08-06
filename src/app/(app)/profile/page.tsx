@@ -82,7 +82,7 @@ export default function ProfilePage() {
     <div className="space-y-8 max-w-4xl mx-auto">
       <header className="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-6">
         <Avatar className="h-24 w-24 border-4 border-primary/20">
-          <AvatarImage src={user.photoURL || 'https://placehold.co/100x100.png'} alt="User" data-ai-hint="user avatar" />
+          <AvatarImage src={user.photoURL || 'https://source.unsplash.com/100x100/?user-avatar'} alt="User" data-ai-hint="user avatar" />
           <AvatarFallback className="text-3xl">{name.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
         </Avatar>
         <div>

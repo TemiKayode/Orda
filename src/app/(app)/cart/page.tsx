@@ -13,13 +13,14 @@ import Image from 'next/image';
 import { getVendors } from '@/services/vendorService';
 import { AiRecommendations } from '@/components/ai-recommendations';
 import Link from 'next/link';
+import { getMenuItems } from '@/services/menuService';
 
 // Mock cart data. In a real app, this would come from a state management solution (e.g., Context, Redux, Zustand).
 const initialCartItems = [
-  { id: 1, name: 'Jollof Rice', price: 1500, quantity: 2, image: 'https://placehold.co/150x150.png', 'data-ai-hint': 'jollof rice', vendorId: 'mama-kitchen' },
-  { id: 2, name: 'Suya', price: 2500, quantity: 1, image: 'https://placehold.co/150x150.png', 'data-ai-hint': 'suya skewers', vendorId: 'mama-kitchen' },
-  { id: 3, name: 'Painkillers (500mg)', price: 500, quantity: 1, image: 'https://placehold.co/150x150.png', 'data-ai-hint': 'medicine pills', vendorId: 'healthfirst-pharmacy' },
-  { id: 4, name: 'Fresh Tomatoes (1kg)', price: 800, quantity: 1, image: 'https://placehold.co/150x150.png', 'data-ai-hint': 'fresh tomatoes', vendorId: 'shopeasy-supermarket' },
+  { id: 1, name: 'Jollof Rice', price: 1500, quantity: 2, image: 'https://source.unsplash.com/150x150/?jollof-rice', 'data-ai-hint': 'jollof rice', vendorId: 'mama-kitchen' },
+  { id: 2, name: 'Suya', price: 2500, quantity: 1, image: 'https://source.unsplash.com/150x150/?suya-skewers', 'data-ai-hint': 'suya skewers', vendorId: 'mama-kitchen' },
+  { id: 3, name: 'Painkillers (500mg)', price: 500, quantity: 1, image: 'https://source.unsplash.com/150x150/?medicine-pills', 'data-ai-hint': 'medicine pills', vendorId: 'healthfirst-pharmacy' },
+  { id: 4, name: 'Fresh Tomatoes (1kg)', price: 800, quantity: 1, image: 'https://source.unsplash.com/150x150/?fresh-tomatoes', 'data-ai-hint': 'fresh tomatoes', vendorId: 'shopeasy-supermarket' },
 ];
 
 const allVendors = getVendors();

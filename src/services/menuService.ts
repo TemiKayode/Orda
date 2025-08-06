@@ -8,7 +8,7 @@ const menuItems = [
     "description": "A flavorful rice dish cooked with tomatoes, onions, and spices.",
     "price": 1500,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?jollof-rice",
     "data-ai-hint": "jollof rice",
     "variants": [
       {
@@ -37,7 +37,7 @@ const menuItems = [
     "description": "A rich soup made with melon seeds, vegetables, and meat.",
     "price": 2000,
     "category": "Soup",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?egusi-soup",
     "data-ai-hint": "egusi soup"
   },
   {
@@ -47,7 +47,7 @@ const menuItems = [
     "description": "Spicy grilled meat skewers.",
     "price": 2500,
     "category": "Appetizer",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?suya,skewers",
     "data-ai-hint": "suya skewers",
      "variants": [
       {
@@ -68,7 +68,7 @@ const menuItems = [
     "description": "A Nigerian staple made from yam flour.",
     "price": 800,
     "category": "Staple",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?amala,swallow",
     "data-ai-hint": "amala swallow"
   },
   {
@@ -78,7 +78,7 @@ const menuItems = [
     "description": "Rice fried with vegetables and sometimes meat.",
     "price": 1200,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?fried-rice",
     "data-ai-hint": "fried rice"
   },
   {
@@ -88,7 +88,7 @@ const menuItems = [
     "description": "Rice cooked with coconut milk.",
     "price": 1300,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?coconut-rice",
     "data-ai-hint": "coconut rice"
   },
   {
@@ -98,7 +98,7 @@ const menuItems = [
     "description": "A soup made with various vegetables and possibly fish or meat.",
     "price": 1800,
     "category": "Soup",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?vegetable-soup",
     "data-ai-hint": "vegetable soup"
   },
   {
@@ -108,7 +108,7 @@ const menuItems = [
     "description": "Fresh fish grilled with spices.",
     "price": 2500,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?grilled-fish",
     "data-ai-hint": "grilled fish"
   },
   {
@@ -118,7 +118,7 @@ const menuItems = [
     "description": "A mix of fresh fruits.",
     "price": 1000,
     "category": "Dessert",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?fruit-salad",
     "data-ai-hint": "fruit salad"
   },
   {
@@ -128,7 +128,7 @@ const menuItems = [
     "description": "A selection of grilled seafood.",
     "price": 5000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?seafood-platter",
     "data-ai-hint": "seafood platter"
   },
   {
@@ -138,7 +138,7 @@ const menuItems = [
     "description": "A high-quality burger with special toppings.",
     "price": 3000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?gourmet-burger",
     "data-ai-hint": "gourmet burger"
   },
   {
@@ -148,7 +148,7 @@ const menuItems = [
     "description": "A dessert with a molten chocolate center.",
     "price": 1500,
     "category": "Dessert",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?lava-cake",
     "data-ai-hint": "lava cake"
   },
   {
@@ -158,7 +158,7 @@ const menuItems = [
     "description": "Chicken marinated and grilled.",
     "price": 2000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?grilled-chicken",
     "data-ai-hint": "grilled chicken"
   },
   {
@@ -168,7 +168,7 @@ const menuItems = [
     "description": "Slow-cooked beef ribs with barbecue sauce.",
     "price": 3500,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?beef-ribs",
     "data-ai-hint": "beef ribs"
   },
   {
@@ -178,7 +178,7 @@ const menuItems = [
     "description": "Grilled vegetables on skewers.",
     "price": 1500,
     "category": "Appetizer",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?vegetable-skewers",
     "data-ai-hint": "vegetable skewers"
   },
   {
@@ -188,7 +188,7 @@ const menuItems = [
     "description": "Grilled chicken wrapped in pita bread with vegetables and sauce.",
     "price": 1800,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?chicken-shawarma",
     "data-ai-hint": "chicken shawarma"
   },
   {
@@ -198,7 +198,7 @@ const menuItems = [
     "description": "Grilled beef wrapped in pita bread with vegetables and sauce.",
     "price": 2000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?beef-shawarma",
     "data-ai-hint": "beef shawarma"
   },
   {
@@ -208,7 +208,7 @@ const menuItems = [
     "description": "Fried chickpea balls in pita with vegetables.",
     "price": 1500,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?falafel-wrap",
     "data-ai-hint": "falafel wrap"
   },
   {
@@ -218,7 +218,7 @@ const menuItems = [
     "description": "Local rice served with a spicy sauce.",
     "price": 2000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?ofada-rice",
     "data-ai-hint": "ofada rice"
   },
   {
@@ -228,7 +228,7 @@ const menuItems = [
     "description": "Steamed bean pudding.",
     "price": 800,
     "category": "Side Dish",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?moi-moi",
     "data-ai-hint": "moi moi"
   },
   {
@@ -238,7 +238,7 @@ const menuItems = [
     "description": "Fried bean cakes.",
     "price": 500,
     "category": "Appetizer",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?akara-balls",
     "data-ai-hint": "akara balls"
   },
   {
@@ -248,7 +248,7 @@ const menuItems = [
     "description": "Grilled steak with a spicy pepper sauce.",
     "price": 5000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?steak-dinner",
     "data-ai-hint": "steak dinner"
   },
   {
@@ -258,7 +258,7 @@ const menuItems = [
     "description": "Lobster cooked in a creamy sauce.",
     "price": 7000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?lobster-thermidor",
     "data-ai-hint": "lobster thermidor"
   },
   {
@@ -268,7 +268,7 @@ const menuItems = [
     "description": "Pasta with a creamy cheese sauce.",
     "price": 3000,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?pasta-alfredo",
     "data-ai-hint": "pasta alfredo"
   },
   {
@@ -278,7 +278,7 @@ const menuItems = [
     "description": "Sliced plantains fried until crispy.",
     "price": 1000,
     "category": "Side Dish",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?fried-plantains",
     "data-ai-hint": "fried plantains"
   },
   {
@@ -288,7 +288,7 @@ const menuItems = [
     "description": "Crunchy fried dough snacks.",
     "price": 500,
     "category": "Snack",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?chin-chin-snack",
     "data-ai-hint": "chin chin snack"
   },
   {
@@ -298,7 +298,7 @@ const menuItems = [
     "description": "Deep-fried dough balls.",
     "price": 600,
     "category": "Snack",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?puff-puff",
     "data-ai-hint": "puff puff"
   },
   {
@@ -308,7 +308,7 @@ const menuItems = [
     "description": "Crispy fried chicken pieces.",
     "price": 1500,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?fried-chicken",
     "data-ai-hint": "fried chicken"
   },
   {
@@ -318,7 +318,7 @@ const menuItems = [
     "description": "Burger with a chicken patty.",
     "price": 1200,
     "category": "Main Course",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?chicken-burger",
     "data-ai-hint": "chicken burger"
   },
   {
@@ -328,7 +328,7 @@ const menuItems = [
     "description": "French fries.",
     "price": 800,
     "category": "Side Dish",
-    "image": "https://placehold.co/600x400.png",
+    "image": "https://source.unsplash.com/600x400/?french-fries",
     "data-ai-hint": "french fries"
   }
 ]
