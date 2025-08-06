@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Progress } from '@/components/ui/progress';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { MapPin, ShoppingBag, Bike, ChefHat, Home, Bell } from 'lucide-react';
+import { MapPin, ShoppingBag, Bike, ChefHat, Home, Bell, Flag, Restaurant } from 'lucide-react';
 import Image from 'next/image';
 
 const orderStatuses = [
@@ -56,15 +56,26 @@ export default function TrackOrderPage() {
       <Card>
         <CardContent className="p-6">
           <div className="mb-6">
-            <div className="flex justify-between items-center mb-2">
-                {orderStatuses.map((status, index) => (
-                    <div key={status.name} className={`flex-1 text-center ${index <= currentStatusIndex ? 'text-primary' : 'text-muted-foreground'}`}>
-                        {status.icon}
-                        <p className="text-sm font-medium">{status.name}</p>
-                    </div>
-                ))}
+            <div className="relative mb-2 h-10">
+              <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-muted rounded-full" />
+              <div 
+                className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-primary rounded-full transition-all duration-500" 
+                style={{ width: `${currentStatus.progress}%`}}
+              />
+              <div className="flex justify-between items-center relative">
+                  {orderStatuses.map((status, index) => (
+                      <div key={status.name} className="flex flex-col items-center">
+                          <div className={`h-6 w-6 rounded-full flex items-center justify-center transition-colors duration-500 ${index <= currentStatusIndex ? 'bg-primary' : 'bg-muted border-2'}`}>
+                              {index <= currentStatusIndex ? 
+                                <div className="h-2 w-2 bg-primary-foreground rounded-full" /> : 
+                                null
+                              }
+                          </div>
+                          <p className={`mt-2 text-xs font-medium ${index <= currentStatusIndex ? 'text-primary' : 'text-muted-foreground'}`}>{status.name}</p>
+                      </div>
+                  ))}
+              </div>
             </div>
-            <Progress value={currentStatus.progress} className="w-full h-2 transition-all duration-500" />
           </div>
           <p className="text-center text-lg font-semibold animate-pulse">
             Your order is currently: {currentStatus.name}
@@ -79,10 +90,21 @@ export default function TrackOrderPage() {
               <CardTitle>Driver Location</CardTitle>
             </CardHeader>
             <CardContent>
-                <div className="h-64 bg-muted rounded-md flex flex-col items-center justify-center text-center">
-                    <MapPin className="h-16 w-16 text-muted-foreground" />
-                    <p className="mt-2 text-muted-foreground">Live map view coming soon.</p>
-                    <p className="text-sm text-muted-foreground">(Driver location is simulated)</p>
+                <div className="h-80 bg-muted rounded-md relative overflow-hidden">
+                   <Image src="https://source.unsplash.com/800x600/?map,route" alt="Map" layout="fill" objectFit="cover" data-ai-hint="map route" />
+                    <div className="absolute top-5 left-5 bg-background p-2 rounded-md shadow-lg flex items-center gap-2">
+                      <Restaurant className="h-5 w-5 text-primary" />
+                      <span className="font-semibold">{mockOrder.vendorName}</span>
+                    </div>
+                     <div className="absolute bottom-5 right-5 bg-background p-2 rounded-md shadow-lg flex items-center gap-2">
+                      <Flag className="h-5 w-5 text-destructive" />
+                      <span className="font-semibold">Your Location</span>
+                    </div>
+                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+                        <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center animate-pulse">
+                           <Bike className="h-6 w-6 text-primary" />
+                        </div>
+                    </div>
                 </div>
             </CardContent>
           </Card>
@@ -132,3 +154,5 @@ export default function TrackOrderPage() {
     </div>
   );
 }
+
+    
