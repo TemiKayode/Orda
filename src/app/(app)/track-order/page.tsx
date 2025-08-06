@@ -1,0 +1,134 @@
+
+'use client';
+
+import { useState, useEffect } from 'react';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
+import { MapPin, ShoppingBag, Bike, ChefHat, Home, Bell } from 'lucide-react';
+import Image from 'next/image';
+
+const orderStatuses = [
+  { name: 'Pending', icon: <ChefHat className="h-5 w-5" />, progress: 10 },
+  { name: 'Preparing', icon: <ChefHat className="h-5 w-5" />, progress: 35 },
+  { name: 'Dispatched', icon: <Bike className="h-5 w-5" />, progress: 75 },
+  { name: 'Delivered', icon: <Home className="h-5 w-5" />, progress: 100 },
+];
+
+// Mock order data
+const mockOrder = {
+  id: '#ORD12345',
+  items: [
+    { id: 1, name: 'Jollof Rice', quantity: 2, price: 1500, image: 'https://placehold.co/100x100.png', 'data-ai-hint': 'jollof rice' },
+    { id: 2, name: 'Suya', quantity: 1, price: 2500, image: 'https://placehold.co/100x100.png', 'data-ai-hint': 'suya skewers' },
+  ],
+  vendorName: 'Mama\'s Kitchen',
+  total: 5500, // Including delivery
+};
+
+const formatPrice = (price: number) => {
+    return new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN' }).format(price);
+}
+
+export default function TrackOrderPage() {
+  const [currentStatusIndex, setCurrentStatusIndex] = useState(0);
+
+  useEffect(() => {
+    // Simulate live status updates
+    if (currentStatusIndex < orderStatuses.length - 1) {
+      const timer = setTimeout(() => {
+        setCurrentStatusIndex(prevIndex => prevIndex + 1);
+      }, 5000); // Update status every 5 seconds
+      return () => clearTimeout(timer);
+    }
+  }, [currentStatusIndex]);
+  
+  const currentStatus = orderStatuses[currentStatusIndex];
+
+  return (
+    <div className="space-y-8">
+      <div className="text-center">
+        <h1 className="text-3xl font-bold">Track Your Order</h1>
+        <p className="text-muted-foreground">Order ID: {mockOrder.id}</p>
+      </div>
+
+      <Card>
+        <CardContent className="p-6">
+          <div className="mb-6">
+            <div className="flex justify-between items-center mb-2">
+                {orderStatuses.map((status, index) => (
+                    <div key={status.name} className={`flex-1 text-center ${index <= currentStatusIndex ? 'text-primary' : 'text-muted-foreground'}`}>
+                        {status.icon}
+                        <p className="text-sm font-medium">{status.name}</p>
+                    </div>
+                ))}
+            </div>
+            <Progress value={currentStatus.progress} className="w-full h-2 transition-all duration-500" />
+          </div>
+          <p className="text-center text-lg font-semibold animate-pulse">
+            Your order is currently: {currentStatus.name}
+          </p>
+        </CardContent>
+      </Card>
+
+      <div className="grid md:grid-cols-2 gap-8">
+        <div>
+          <Card>
+            <CardHeader>
+              <CardTitle>Driver Location</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="h-64 bg-muted rounded-md flex flex-col items-center justify-center text-center">
+                    <MapPin className="h-16 w-16 text-muted-foreground" />
+                    <p className="mt-2 text-muted-foreground">Live map view coming soon.</p>
+                    <p className="text-sm text-muted-foreground">(Driver location is simulated)</p>
+                </div>
+            </CardContent>
+          </Card>
+           <Card className="mt-8">
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle>Notifications</CardTitle>
+              <Button variant="outline" size="sm"><Bell className="mr-2 h-4 w-4"/>Enable Notifications</Button>
+            </CardHeader>
+            <CardContent>
+              <p className="text-muted-foreground text-sm">
+                Enable push notifications to get real-time updates on your order status without keeping this page open.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+        <div>
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><ShoppingBag />Order Summary</CardTitle>
+              <CardDescription>From {mockOrder.vendorName}</CardDescription>
+            </CardHeader>
+            <CardContent className="divide-y">
+                {mockOrder.items.map(item => (
+                    <div key={item.id} className="flex items-center justify-between py-3">
+                         <div className="flex items-center gap-4">
+                            <Image src={item.image} alt={item.name} width={60} height={60} className="rounded-md object-cover" data-ai-hint={item['data-ai-hint']} />
+                            <div>
+                                <p className="font-semibold">{item.name}</p>
+                                <p className="text-sm text-muted-foreground">Qty: {item.quantity}</p>
+                            </div>
+                        </div>
+                        <p className="font-semibold">{formatPrice(item.price * item.quantity)}</p>
+                    </div>
+                ))}
+            </CardContent>
+            <CardFooter className="flex flex-col items-start space-y-2">
+                <Separator />
+                 <div className="w-full flex justify-between font-bold text-lg pt-4">
+                    <span>Total Paid</span>
+                    <span>{formatPrice(mockOrder.total)}</span>
+                </div>
+                 <Button variant="outline" className="w-full">Need Help?</Button>
+            </CardFooter>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
