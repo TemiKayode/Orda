@@ -8,7 +8,7 @@ const firebaseConfig = {
   projectId: 'orda-7sw2f',
   appId: '1:178635613164:web:df3716f515006f703716c9',
   storageBucket: 'orda-7sw2f.firebasestorage.app',
-  apiKey: 'AIzaSyB3YLbP30vNb4XR9hp5D4Ri2R8jSlwaggw',
+  apiKey: 'AIzaSyBwG3NJAOGF6-gRrOpwKAcR5uWJOAsZfvc',
   authDomain: 'orda-7sw2f.firebaseapp.com',
   measurementId: '',
   messagingSenderId: '178635613164',
