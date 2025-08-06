@@ -14,6 +14,7 @@ const firebaseConfig = {
   messagingSenderId: '178635613164',
 };
 
+// Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
