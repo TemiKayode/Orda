@@ -30,9 +30,10 @@ type CartItem = {
 
 export default function RestaurantPage({ params }: { params: { id: string } }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const { id } = params;
   
-  const vendor = useMemo(() => allVendors.find((v) => v.id === params.id), [params.id]);
-  const menuItems = useMemo(() => getMenuItemsByVendor(params.id), [params.id]);
+  const vendor = useMemo(() => allVendors.find((v) => v.id === id), [id]);
+  const menuItems = useMemo(() => getMenuItemsByVendor(id), [id]);
 
   if (!vendor) {
     notFound();
